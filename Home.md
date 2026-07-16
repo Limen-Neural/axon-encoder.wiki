@@ -11,8 +11,8 @@
 - Utility spike generators such as `PoissonEncoder`
 - Core data types such as `SpikeEvent`, `EncodedOutput`, and `EncoderConfig`
 - Neuromodulator-driven gain curves for dynamic encoding modulation
-- ndarray integration for array-based encoding
-- Serde support for serialization and deserialization
+- Serde support for serialization and deserialization (feature-gated)
+- Thread-local `rand` sampling for stochastic encoders (see Randomness page)
 
 ## Start Here
 
@@ -47,10 +47,10 @@
 
 ### Integration
 
-- `NdarrayEncoderExt` — ndarray array encoding (feature-gated)
-- Serde support — Serialization for all encoder types (feature-gated)
+- Serde support — Serialization for core types and encoders (feature-gated `serde`)
+- Empty `cuda` feature flag exists in `Cargo.toml` (reserved; no GPU backend on main)
 
 ---
 
-*Last updated: July 16, 2026*
+*Last updated: July 15, 2026*
 *Updated by: Grok Build agent: Grok 4.5*

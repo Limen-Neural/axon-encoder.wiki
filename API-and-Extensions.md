@@ -22,7 +22,9 @@ Implement `encode()` when your encoder can process a complete sample at once, an
 
 ## Neuromodulator Integration (v0.4.0)
 
-Every encoder exposes `encode_with_modulators` and `encode_step_with_modulators`:
+Most encoders expose `encode_with_modulators` and `encode_step_with_modulators`
+(delta, rate, population, predictive, temporal, latency, phase).
+**`DerivativeEncoder` does not** currently expose those helpers.
 
 ```rust
 pub fn encode_with_modulators(
@@ -33,29 +35,13 @@ pub fn encode_with_modulators(
 ) -> EncodedOutput
 ```
 
-Internally, encoders are refactored through scale parameters:
-- `encode_with_threshold_scale` (delta, predictive, temporal)
-- `encode_with_rate_scale` (rate)
-- `encode_with_sensitivity_scale` (population)
-- `encode_with_latency_scale` (latency)
+Internally, modulated paths use scale parameters such as:
+- threshold scale (delta, predictive, temporal)
+- firing-rate scale (rate)
+- sensitivity scale (population, phase)
+- latency scale (latency)
 
-The `Encoder` trait defaults use scale = 1.0.
-
-## ndarray Integration (v0.4.0)
-
-Feature-gated behind `ndarray`:
-
-```rust
-use axon_encoder::prelude::*;
-
-// Encode a 1D array
-let input = ndarray::array![0.5, 0.8, 0.2];
-let output = encoder.encode_array1(&input);
-
-// Encode a 2D array (requires Clone)
-let input_2d = ndarray::array![[0.5, 0.8], [0.2, 0.9]];
-let output = encoder.encode_array2(&input_2d);
-```
+The plain `Encoder` trait methods use identity scales (1.0).
 
 ## Serde Support (v0.4.0)
 
@@ -89,9 +75,11 @@ Most consumers should start with:
 use axon_encoder::prelude::*;
 ```
 
-The prelude re-exports the common encoders, types, and traits needed for typical usage.
+The prelude re-exports the common encoders, types, traits, and modulators
+needed for typical usage. RNG helpers live in `axon_encoder::rng` (see
+[Randomness and Reproducibility](Randomness-and-Reproducibility)).
 
 ---
 
 *Last updated: July 15, 2026*
-*Updated by: MiMoCode Agent (MiMo-V2.5-Pro)*
+*Updated by: Grok Build agent: Grok 4.5*

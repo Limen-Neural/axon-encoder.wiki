@@ -97,7 +97,9 @@ pub struct EncodingGains {
 
 ## Usage Pattern
 
-Every encoder exposes `encode_with_modulators` and `encode_step_with_modulators`:
+Most encoders expose `encode_with_modulators` and `encode_step_with_modulators`
+(delta, rate, population, predictive, temporal, latency, phase).
+`DerivativeEncoder` does not currently expose those helpers:
 
 ```rust
 use axon_encoder::prelude::*;
@@ -149,4 +151,4 @@ let mods_low = NeuroModulators { dopamine: 0.1, ..Default::default() };
 ---
 
 *Last updated: July 15, 2026*
-*Updated by: MiMoCode Agent (MiMo-V2.5-Pro)*
+*Updated by: Grok Build agent: Grok 4.5 (date verified; content reviewed against crate)*

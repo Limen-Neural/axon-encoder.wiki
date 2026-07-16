@@ -13,7 +13,7 @@ With optional features:
 
 ```toml
 [dependencies]
-axon-encoder = { git = "https://github.com/Limen-Neural/axon-encoder.git", features = ["serde", "ndarray"] }
+axon-encoder = { git = "https://github.com/Limen-Neural/axon-encoder.git", features = ["serde"] }
 ```
 
 For local development:
@@ -62,27 +62,23 @@ The usual workflow is:
 The repository ships runnable examples for the current encoder set:
 
 ```bash
-# Basic encoders
 cargo run --example rate_encoding
 cargo run --example delta_encoding
 cargo run --example temporal_encoding
 cargo run --example predictive_encoding
 cargo run --example population_encoding
-
-# New in v0.4.0
 cargo run --example latency_encoding
-cargo run --example phase_encoding
-
-# ndarray integration (requires ndarray feature)
-cargo run --example ndarray_encoding --features ndarray
 ```
+
+There is no `phase_encoding` or `ndarray_encoding` example in the tree today;
+`PhaseEncoder` is available from the library API when you write your own binary.
 
 ## Feature Flags
 
 | Feature | Description |
 |---------|-------------|
-| `serde` | Serialization/deserialization for all encoder types |
-| `ndarray` | ndarray array encoding via `NdarrayEncoderExt` |
+| `serde` | Serialization/deserialization for core types and encoders |
+| `cuda` | Reserved empty feature (no backend implemented yet) |
 
 ## Randomness
 
@@ -97,5 +93,5 @@ Full details and research references:
 
 ---
 
-*Last updated: July 16, 2026*
+*Last updated: July 15, 2026*
 *Updated by: Grok Build agent: Grok 4.5*
