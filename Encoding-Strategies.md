@@ -4,13 +4,18 @@ This page summarizes the encoding models currently implemented on `main`.
 
 ## RateEncoder
 
-Maps each analog value into a firing probability between `base_rate` and `max_rate`.
+Maps each analog value into a firing probability between `base_rate` and `max_rate`
+(rate-style intensity coding; see neural coding overview in
+[Randomness and Reproducibility](Randomness-and-Reproducibility)).
 
 ```text
 rate = base_rate + normalized * (max_rate - base_rate)
 probability = rate / 10.0
-spike if random() < probability
+spike if unit_float_from_rng() < probability
 ```
+
+Batch `encode` draws unit floats via `crate::rng` / **`rand` 0.10.2** (thread-local).
+Streaming `encode_step` uses an accumulator and does not sample per step.
 
 Use it when absolute input intensity should control firing density.
 
@@ -56,10 +61,45 @@ Represents one analog value through a population of neurons with Gaussian-like t
 preferred_value[i] = range_min + (i / num_neurons) * (range_max - range_min)
 distance = |input - preferred_value[i]|
 rate = exp(-distance² / (2 * tuning_width²))
-spike if random() < rate
+spike if unit_float_from_rng() < rate
 ```
 
+Sampling uses the same `crate::rng` / **`rand`** path as rate encoding
+(population / ensemble-style representation; see
+[Randomness and Reproducibility](Randomness-and-Reproducibility)).
+
 Use it when you want a distributed representation instead of a single-channel event.
+
+## LatencyEncoder (v0.4.0)
+
+Encodes analog values as latency-coded spike times. Stronger inputs fire earlier.
+
+```text
+normalized = clamp(value, range_min, range_max) / (range_max - range_min)
+timestamp = (1.0 - normalized) * max_latency
+```
+
+- Values below range minimum → latest spike (weakest signal)
+- Values above range maximum → timestamp 0 (strongest signal)
+- NaN values → max_latency (weakest signal)
+
+Use it when timing carries information about input strength.
+
+## PhaseEncoder (v0.4.0)
+
+Encodes analog values as phase-locked spikes within a repeating oscillation cycle.
+
+```text
+normalized = clamp(value, range_min, range_max) / (range_max - range_min)
+phase_offset = floor(normalized * cycle_steps)
+timestamp = current_phase + phase_offset
+```
+
+- Timestamps are monotonic within each call
+- Cycle-relative phase is recoverable via `timestamp % cycle_steps`
+- NaN inputs are skipped (no spike emitted)
+
+Use it when you need oscillatory background timing for spike encoding.
 
 ## DerivativeEncoder
 
@@ -73,7 +113,14 @@ Generates a spike train over a fixed number of time steps from a single scalar p
 
 ```text
 probability = clamp(input, 0.0, 1.0)
-spike[i] = 1 if random() < probability else 0
+spike[i] = 1 if unit_float_from_rng() < probability else 0
 ```
 
+Draws use `crate::rng` / **`rand`** (see
+[Randomness and Reproducibility](Randomness-and-Reproducibility)).
 Unlike the other encoders, it does not implement `Encoder`; it returns `Vec<u8>` instead of `EncodedOutput`.
+
+---
+
+*Last updated: July 16, 2026*
+*Updated by: Grok Build agent: Grok 4.5*
