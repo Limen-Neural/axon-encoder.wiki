@@ -18,6 +18,7 @@ pub struct NeuroModulators {
 ```
 
 Each modulator decays over time via `NeuroModulators::decay()`:
+
 - Dopamine: 0.95x per step
 - Cortisol: 0.90x per step
 - Acetylcholine: 0.99x per step
@@ -42,6 +43,7 @@ pub struct GainCurve {
 - Invalid ranges return identity gain (1.0)
 
 **Example:** A curve with `input_range: (0.0, 1.0)` and `output_range: (0.5, 2.0)` maps:
+
 - Level 0.0 → gain 0.5
 - Level 0.5 → gain 1.25
 - Level 1.0 → gain 2.0
@@ -89,13 +91,18 @@ pub struct EncodingGains {
 }
 ```
 
+**`EncodingGains::sanitize` is public** so trait implementors can clamp non-finite and out-of-range scales before applying them.
+
 **Zero-gain semantics:**
+
 - `threshold_scale = 0.0` → every input spikes (maximum sensitivity)
 - `sensitivity_scale = 0.0` → output suppressed (no spikes)
 - `firing_rate_scale = 0.0` → firing rate is 0 (silence)
 - `latency_scale = 0.0` → all spikes at timestamp 0 (instant response)
 
 ## Usage Pattern
+
+### Inherent methods (works without importing `ModulatedEncoder`)
 
 Most encoders expose `encode_with_modulators` and `encode_step_with_modulators`
 (delta, rate, population, predictive, temporal, latency, phase).
@@ -121,6 +128,21 @@ let gain_curves = NeuromodulatorGainCurves {
 let output = encoder.encode_with_modulators(&input, &modulators, &gain_curves);
 ```
 
+### Trait object dispatch (`ModulatedEncoder`, PR #54)
+
+```rust
+fn encode_via_dyn(
+    encoder: &mut dyn ModulatedEncoder,
+    input: &[f32],
+    modulators: &NeuroModulators,
+    curves: &NeuromodulatorGainCurves,
+) -> EncodedOutput {
+    encoder.encode_with_modulators(input, modulators, curves)
+}
+```
+
+Or call `encode_with_gains` after evaluating curves yourself (remember to sanitize).
+
 ## Example: Dopamine Modulation
 
 Higher dopamine → lower threshold → more sensitive to changes:
@@ -144,11 +166,12 @@ let mods_low = NeuroModulators { dopamine: 0.1, ..Default::default() };
 ## Implementation Notes
 
 - Gain curves are evaluated per-encode call (not cached)
-- `sanitize_gain_scale()` clamps values to `[0.0, 10000.0]` with NaN → 1.0
+- `sanitize` / `sanitize_gain_scale` clamps values to `[0.0, 10000.0]` with NaN → 1.0
 - Serde support: partial configs default omitted scales to 1.0
 - f64 arithmetic used for span calculation to prevent overflow
+- Integration tests cover dyn dispatch and non-finite gain sanitization (`tests/modulated_encoder_tests.rs` on PR #54)
 
 ---
 
-*Last updated: July 15, 2026*
-*Updated by: Grok Build agent: Grok 4.5 (date verified; content reviewed against crate)*
+*Last updated: July 16, 2026*
+*Updated by: Grok Build agent: Grok 4.5*

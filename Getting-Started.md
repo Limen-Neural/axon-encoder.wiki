@@ -13,7 +13,8 @@ With optional features:
 
 ```toml
 [dependencies]
-axon-encoder = { git = "https://github.com/Limen-Neural/axon-encoder.git", features = ["serde"] }
+axon-encoder = { git = "https://github.com/Limen-Neural/axon-encoder.git", features = ["serde", "ndarray"] }
+ndarray = "0.16"   # required if you construct ArrayView types yourself
 ```
 
 For local development:
@@ -41,11 +42,23 @@ fn main() {
 }
 ```
 
+### Fallible construction (`PredictiveEncoder`)
+
+`PredictiveEncoder::new` returns `Result` (not panic) when `history_depth < 5` or
+`num_channels` exceeds the `u16` channel-ID range. Serde deserialization applies
+the same channel cap so untrusted saved state cannot bypass the constructor.
+
+```rust
+let mut encoder = PredictiveEncoder::new(5, vec![(2.0, 1)], 1)
+    .expect("valid PredictiveEncoder");
+```
+
 ## Architecture Overview
 
 The crate is organized around a small set of reusable building blocks:
 
 - `Encoder`: common trait for batch and streaming conversion from `&[f32]` to `EncodedOutput`
+- `ModulatedEncoder`: object-safe neuromodulator path (PR #54); inherent wrappers also work without importing the trait
 - `SpikeEvent`: one event with `channel`, `timestamp`, and `polarity`
 - `EncodedOutput`: the standard return type for encoder implementations
 - `EncoderConfig`: convenience configuration for input and output channel counts
@@ -59,7 +72,7 @@ The usual workflow is:
 
 ## Examples
 
-The repository ships runnable examples for the current encoder set:
+The repository ships runnable examples. Each should print a banner without panicking:
 
 ```bash
 cargo run --example rate_encoding
@@ -68,17 +81,32 @@ cargo run --example temporal_encoding
 cargo run --example predictive_encoding
 cargo run --example population_encoding
 cargo run --example latency_encoding
+cargo run --example ndarray_encoding --features ndarray
 ```
 
-There is no `phase_encoding` or `ndarray_encoding` example in the tree today;
-`PhaseEncoder` is available from the library API when you write your own binary.
+`PhaseEncoder` is available from the library API; there is no dedicated `phase_encoding` example binary yet.
+
+**Local smoke (July 2026):** all six core examples plus `ndarray_encoding` passed with expected spike banners/behavior.
 
 ## Feature Flags
 
 | Feature | Description |
 |---------|-------------|
 | `serde` | Serialization/deserialization for core types and encoders |
+| `ndarray` | `NdarrayEncoderExt` helpers for `ArrayView1` / `ArrayView2` (declare `ndarray` in your crate too) |
 | `cuda` | Reserved empty feature (no backend implemented yet) |
+
+### IDE / runner gotchas
+
+- **Serde tests:** `tests/serde_tests.rs` is `cfg(feature = "serde")`. Without `--features serde` the harness has **0 tests** (“no test frames”). Use:
+  ```bash
+  cargo test --features serde --locked
+  ```
+- **Criterion benches:** `benches/encoders.rs` uses `harness = false`. IDE runners that inject libtest flags (`--format=json`, `-Z unstable-options`, `--show-output`) fail with “one of the values isn't valid for an argument”. Run from a terminal:
+  ```bash
+  cargo bench --bench encoders
+  cargo bench --bench allocations
+  ```
 
 ## Randomness
 
@@ -91,7 +119,9 @@ cryptographic secrets.
 Full details and research references:
 [Randomness and Reproducibility](Randomness-and-Reproducibility).
 
+More verification tables: [Performance and Hardware](Performance-and-Hardware).
+
 ---
 
-*Last updated: July 15, 2026*
+*Last updated: July 16, 2026*
 *Updated by: Grok Build agent: Grok 4.5*
