@@ -4,18 +4,32 @@ This page summarizes the encoding models currently implemented on `main`.
 
 ## RateEncoder
 
-Maps each analog value into a firing probability between `base_rate` and `max_rate`
+Maps each analog value to a physical firing rate in **hertz** between `base_rate`
+and `max_rate`, then applies an explicit sampling interval `dt_seconds`
 (rate-style intensity coding; see neural coding overview in
 [Randomness and Reproducibility](Randomness-and-Reproducibility)).
 
 ```text
-rate = base_rate + normalized * (max_rate - base_rate)
-probability = rate / 10.0
+rate_hz = base_rate + normalized * (max_rate - base_rate)
+
+# batch (stochastic)
+probability = 1 - exp(-rate_hz * dt_seconds)   # probability_from_rate_hz / exp_m1
 spike if unit_float_from_rng() < probability
+
+# streaming (deterministic)
+phase += rate_hz * dt_seconds                  # fractional phase in [0, 1)
+# emit whole spikes; keep remainder in pending_spikes (u64), ≤1024 emits/channel/step
 ```
 
-Batch `encode` draws unit floats via `crate::rng` / **`rand` 0.10.2** (thread-local).
-Streaming `encode_step` uses an accumulator and does not sample per step.
+- Prefer `RateEncoder::try_new(base_hz, max_hz, range, dt_seconds)` (finite, `dt > 0`).
+- Compatibility: `RateEncoder::new(...)` uses `DEFAULT_DT_SECONDS = 0.1`, so unit-rate
+  streaming still advances like the old deterministic `/ 10.0` increment.
+- Batch `encode` samples via `crate::rng` / **`rand` 0.10.2**. Streaming does not sample.
+- Non-finite sensor values are silent (0 Hz). Inactive neuromod
+  `firing_rate_scale` clears phase + pending and emits nothing
+  (see [Neuromodulation](Neuromodulation)).
+- Extreme rates are capped at **1024 spikes per channel per streaming step**; leftover
+  whole spikes stay in an exact `u64` queue (not lost to f32/f64 precision cliffs).
 
 Use it when absolute input intensity should control firing density.
 
@@ -50,6 +64,9 @@ threshold[i] = 0.9 * threshold[i] + 0.1 * mean(history[-5:])
 deviation = |value - threshold[i]|
 spike if deviation > threshold
 ```
+
+Prediction errors are **causal**: history is updated so cold-start warm-up does not
+emit a spurious anomaly burst on the first few samples (PR #56).
 
 Use it for anomaly detection and adaptive baselines.
 
@@ -109,11 +126,20 @@ Use it when polarity matters and you want to distinguish rises from drops.
 
 ## PoissonEncoder
 
-Generates a spike train over a fixed number of time steps from a single scalar probability.
+Generates a spike train over a fixed number of time steps.
+
+**Dimensionless path** (`encode` / `encode_step`):
 
 ```text
 probability = clamp(input, 0.0, 1.0)
 spike[i] = 1 if unit_float_from_rng() < probability else 0
+```
+
+**Rate path** (`encode_rate_hz` / `encode_rate_hz_step`):
+
+```text
+probability = probability_from_rate_hz(rate_hz, dt_seconds)
+            = 1 - exp(-rate_hz * dt_seconds)   # via exp_m1 for tiny products
 ```
 
 Draws use `crate::rng` / **`rand`** (see
@@ -122,5 +148,6 @@ Unlike the other encoders, it does not implement `Encoder`; it returns `Vec<u8>`
 
 ---
 
-*Last updated: July 15, 2026*
+*Last updated: July 24, 2026*
 *Updated by: Grok Build agent: Grok 4.5*
+*Crate tip reference: `8fff049` (main, through PR #57)*

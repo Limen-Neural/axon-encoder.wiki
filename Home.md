@@ -11,7 +11,9 @@
 - Utility spike generators such as `PoissonEncoder`
 - Core data types such as `SpikeEvent`, `EncodedOutput`, and `EncoderConfig`
 - Neuromodulator-driven gain curves for dynamic encoding modulation
-- Object-safe `ModulatedEncoder` trait (landing in PR #54; inherent modulator methods already on main)
+- Object-safe `ModulatedEncoder` trait on main (PR #54) plus inherent modulator methods
+- Explicit rate/time semantics: `RateEncoder` `dt_seconds` and Poisson `encode_rate_hz` (PR #57)
+- Fallible `try_new` constructors on main encoders (PR #55 / LIM-809)
 - Optional `ndarray` view helpers (`NdarrayEncoderExt`, feature-gated)
 - Serde support for serialization and deserialization (feature-gated)
 - Thread-local `rand` sampling for stochastic encoders (see Randomness page)
@@ -29,15 +31,15 @@
 
 ### Encoders
 
-- `RateEncoder` — Maps analog values to firing probability (batch path samples via `rand`)
+- `RateEncoder` — Analog → rate in **Hz** with explicit `dt_seconds` (batch Poisson `p`; streaming phase + pending queue; batch samples via `rand`)
 - `DeltaEncoder` — Fires on absolute change exceeding threshold
 - `TemporalEncoder` — Fires when recent behavior diverges from older behavior
 - `PopulationEncoder` — Distributed representation via Gaussian tuning curves (samples via `rand`)
-- `PredictiveEncoder` — Fires on prediction error (anomaly detection); `new` returns `Result` (channel-cap + history depth)
+- `PredictiveEncoder` — Fires on prediction error (anomaly detection); causal warm-up; `new`/`try_new` return `Result`
 - `DerivativeEncoder` — Produces positive/negative spikes on signed jumps
 - `LatencyEncoder` — Encodes values as latency-coded spike times (v0.4.0)
 - `PhaseEncoder` — Phase-locked spikes within oscillation cycles (v0.4.0)
-- `PoissonEncoder` — Stochastic spike train generation (samples via `rand`)
+- `PoissonEncoder` — Stochastic trains from probability **or** rate_hz × dt (samples via `rand`)
 
 ### Neuromodulation (v0.4.0)
 
@@ -47,7 +49,7 @@
 - `NeuromodulatorGainCurves` — Composed gain curves for all modulators
 - `EncodingGains` — Scales for threshold, sensitivity, firing rate, latency (`sanitize` is public for implementors)
 - Inherent `encode_with_modulators` / `encode_step_with_modulators` on main encoders (not `DerivativeEncoder`)
-- `ModulatedEncoder` — object-safe trait + dyn dispatch (PR #54)
+- `ModulatedEncoder` — object-safe trait + dyn dispatch (PR #54, on main)
 
 ### Integration
 
@@ -57,9 +59,10 @@
 
 ## Local quality bar
 
-Before calling a PR merge-ready, run the suite in [Performance and Hardware](Performance-and-Hardware#local-verification-reviewmd) (fmt, locked tests, serde feature matrix, clippy, examples, allocation/Criterion smokes). Recent salvage verification: examples pass; allocations healthy; Criterion has no multi-x regressions (Rate step scares are noise on re-run).
+Before calling a PR merge-ready, run the suite in [Performance and Hardware](Performance-and-Hardware#local-verification-reviewmd) (fmt, locked tests, serde feature matrix, clippy, examples, allocation/Criterion smokes). Verified through tip `8fff049` (PR #57): examples pass; allocations healthy; Criterion has no multi-x regressions (Rate batch path slightly heavier after f64 rate math / `exp_m1`; step path improved vs local baseline).
 
 ---
 
-*Last updated: July 16, 2026*
+*Last updated: July 24, 2026*
 *Updated by: Grok Build agent: Grok 4.5*
+*Crate tip reference: `8fff049` (main, through PR #57)*

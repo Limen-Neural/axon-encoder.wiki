@@ -26,17 +26,18 @@ cargo test --package axon-encoder --lib -- rng::tests
 
 ### Recent local results (July 2026)
 
-Host: local Linux. Tip context: salvage work for Result constructors, ndarray restore, and `ModulatedEncoder` (PR #54).
+Host: local Linux (noisy). Tip context: through **`8fff049`** / PR #57 (Rate/Poisson
+`dt_seconds`), after #52–#56 salvage and API solidify work.
 
 | Check | Result |
 |-------|--------|
 | `cargo fmt --check` | pass |
-| `cargo test --locked` | pass (incl. modulated integration tests on #54) |
-| `cargo test --features serde --locked` | pass (8 serde tests) |
+| `cargo test --locked` | pass (incl. modulated integration tests) |
+| `cargo test --features serde --locked` | pass (**9** serde tests) |
 | `cargo clippy --all-features -- -D warnings` | pass |
 | `rng::tests` + edge filters | pass |
 | Examples (6 core + `ndarray_encoding`) | pass, no panics |
-| Snyk Code / Aikido SAST / cargo-audit | clean |
+| Snyk Code / Aikido SAST / cargo-audit | clean on recent tips |
 
 **Serde:** always pass `--features serde` or the integration harness has 0 tests.
 
@@ -78,20 +79,22 @@ cargo bench --bench encoders -- RateEncoder
 ### Allocation smoke (local, July 2026)
 
 **Command:** `cargo bench --bench allocations`  
-**Verdict:** Healthy — no surprise blow-ups on ModulatedEncoder / Result / ndarray tips.
+**Verdict:** Healthy — no surprise blow-ups post-#54/#57 (Rate step keeps dual phase + pending state).
 
 | Encoder | @256 | @1k | @10k | Notes |
 |---------|------|-----|------|--------|
 | Poisson | 1 alloc / 10 B | 1 / 100 B | 1 / 1k B | Ideal |
 | Delta / Temporal / Predictive (step) | 7 / 4 KB | 9 / 16 KB | 13 / 256 KB | Scales with buffers |
-| Rate (step) | 10 / 32 KB | 12 / 128 KB | 15 / ~1 MB | Known heavier path |
-| Population | 8 / ~4–8 KB | 8 / 8 KB | 12 / 128 KB | Fine |
+| Rate (step) | 10 / 32 KB | 12 / 128 KB | 15 / ~1 MB | Heavier path (phase + pending) |
+| Population | 7–8 / ~2–8 KB | 9 / 16 KB | 12 / 128 KB | Fine |
 
-### Criterion notes (local, ModulatedEncoder tip)
+### Criterion notes (local, post-#57 tip)
 
 - No multi-x regressions that block merge for API-surface PRs.
 - Population / Delta / Temporal / Predictive: flat or noise.
-- Rate encode: flat / slight improve; Rate encode_step full-suite scares → **Rate-only re-run confirms noise**.
+- Rate **batch** encode: modest local +% after f64 effective-rate / `exp_m1` (expected math cost; laptop noise).
+- Rate **encode_step**: improved vs prior local baseline on the same host.
+- Change % is vs Criterion’s last local baseline unless you used `--save-baseline` / `--baseline`.
 
 ## Static Analysis
 
@@ -110,7 +113,7 @@ Linear issues track optimization work:
 | ID | Title | Priority |
 |----|-------|----------|
 | LIM-807 | Replace Global Atomic PRNG with Thread-Local RNG | **Done** (PR #50: `rand` 0.10.2 / `rand::rng()`) |
-| LIM-809 | Result-Returning Constructors | Partially done for Predictive (#52); broader sweep still open |
+| LIM-809 | Result-Returning Constructors | **Done** on main encoders (`try_new`, PR #55); Predictive Result also #52 |
 | LIM-808 | Pre-allocate EncodedOutput.spikes Vec | Throughput milestone |
 | LIM-810 | Replace VecDeque with Circular Buffer | Throughput milestone |
 | LIM-811 | Add Property-Based Testing | Medium |
@@ -139,5 +142,6 @@ Downstream crates can consume the produced spike events and handle simulation, l
 
 ---
 
-*Last updated: July 16, 2026*
+*Last updated: July 24, 2026*
 *Updated by: Grok Build agent: Grok 4.5*
+*Crate tip reference: `8fff049` (main, through PR #57)*

@@ -31,7 +31,10 @@ use axon_encoder::prelude::*;
 
 fn main() {
     let config = EncoderConfig::default();
-    let mut encoder = RateEncoder::new(5.0, 100.0, (0.0, 1.0));
+    // Prefer try_new: rates in Hz, explicit dt_seconds (10 ms here).
+    // RateEncoder::new(...) still works and defaults dt to 0.1 s.
+    let mut encoder = RateEncoder::try_new(5.0, 100.0, (0.0, 1.0), 0.010)
+        .expect("valid RateEncoder configuration");
 
     let input: Vec<f32> = (0..config.input_channels)
         .map(|i| i as f32 / (config.input_channels - 1) as f32)
@@ -42,7 +45,19 @@ fn main() {
 }
 ```
 
-### Fallible construction (`PredictiveEncoder`)
+### Rate encoder time semantics
+
+`base_rate` / `max_rate` are physical rates in **hertz**. Batch encoding uses
+Poisson per-bin probability `p = 1 - exp(-rate_hz * dt_seconds)`; streaming
+accumulates `rate_hz * dt_seconds` into a fractional phase plus exact whole-spike
+queue. Prefer `try_new(..., dt_seconds)`; `new` keeps `dt = 0.1` for migration.
+Details: [Encoding Strategies](Encoding-Strategies).
+
+### Fallible construction (`try_new`)
+
+Most encoders expose **`try_new` → `Result<Self, EncoderError>`** (LIM-809 / PR #55)
+for invalid rates, ranges, depths, or channel caps. Legacy `new` methods still
+exist and may panic on the same invalid configs.
 
 `PredictiveEncoder::new` returns `Result` (not panic) when `history_depth < 5` or
 `num_channels` exceeds the `u16` channel-ID range. Serde deserialization applies
@@ -86,7 +101,7 @@ cargo run --example ndarray_encoding --features ndarray
 
 `PhaseEncoder` is available from the library API; there is no dedicated `phase_encoding` example binary yet.
 
-**Local smoke (July 2026):** all six core examples plus `ndarray_encoding` passed with expected spike banners/behavior.
+**Local smoke (July 2026):** all six core examples plus `ndarray_encoding` passed with expected spike banners/behavior (re-verified around tip `8fff049` / PR #57).
 
 ## Feature Flags
 
@@ -123,5 +138,6 @@ More verification tables: [Performance and Hardware](Performance-and-Hardware).
 
 ---
 
-*Last updated: July 16, 2026*
+*Last updated: July 24, 2026*
 *Updated by: Grok Build agent: Grok 4.5*
+*Crate tip reference: `8fff049` (main, through PR #57)*

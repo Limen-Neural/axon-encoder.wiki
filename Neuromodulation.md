@@ -97,8 +97,14 @@ pub struct EncodingGains {
 
 - `threshold_scale = 0.0` → every input spikes (maximum sensitivity)
 - `sensitivity_scale = 0.0` → output suppressed (no spikes)
-- `firing_rate_scale = 0.0` → firing rate is 0 (silence)
+- `firing_rate_scale = 0.0` → firing rate is 0 (**full silence**)
 - `latency_scale = 0.0` → all spikes at timestamp 0 (instant response)
+
+For `RateEncoder` streaming, inactive / non-finite `firing_rate_scale` **clears**
+fractional phase and any queued `pending_spikes` and emits **zero** spikes on that
+step. It does **not** drain pre-silence backlog into the output (so a later
+non-zero gain cannot burst old debt). Non-finite scales are sanitized to identity
+(1.0) at the gains layer; a raw scale of `0.0` after sanitize remains silence.
 
 ## Usage Pattern
 
@@ -169,9 +175,10 @@ let mods_low = NeuroModulators { dopamine: 0.1, ..Default::default() };
 - `sanitize` / `sanitize_gain_scale` clamps values to `[0.0, 10000.0]` with NaN → 1.0
 - Serde support: partial configs default omitted scales to 1.0
 - f64 arithmetic used for span calculation to prevent overflow
-- Integration tests cover dyn dispatch and non-finite gain sanitization (`tests/modulated_encoder_tests.rs` on PR #54)
+- Integration tests cover dyn dispatch and non-finite gain sanitization (`tests/modulated_encoder_tests.rs`)
 
 ---
 
-*Last updated: July 16, 2026*
+*Last updated: July 24, 2026*
 *Updated by: Grok Build agent: Grok 4.5*
+*Crate tip reference: `8fff049` (main, through PR #57)*

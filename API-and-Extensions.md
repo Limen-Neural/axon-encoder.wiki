@@ -76,14 +76,23 @@ Internally, modulated paths use scale parameters such as:
 
 The plain `Encoder` trait methods use identity scales (1.0).
 
-## Fallible constructors
+## Fallible constructors (PR #55 / LIM-809)
+
+Prefer **`try_new` → `Result<Self, EncoderError>`** on public encoders. Legacy `new`
+methods remain and typically panic on the same invalid configs.
 
 | Type | Behavior |
 |------|----------|
-| `PredictiveEncoder::new` | `Result` — rejects `history_depth < 5` and `num_channels > u16::MAX as usize + 1` |
-| Serde `PredictiveEncoder` | Mirrors the same channel-cap and history-depth checks |
+| `RateEncoder::try_new` | Four args: `base_rate`, `max_rate`, `range`, **`dt_seconds`** (finite, `> 0`); rates non-negative finite and ordered |
+| `RateEncoder::new` | Three args; uses `DEFAULT_DT_SECONDS = 0.1`; panics only on invalid rates/range |
+| `PredictiveEncoder::new` / `try_new` | `Result` — rejects `history_depth < 5` and oversized channel counts |
+| Delta / Temporal / Population / Latency / Phase / Derivative | `try_new` for ranges, thresholds, channel caps |
+| Serde (feature `serde`) | Re-validates constructors; Rate defaults missing `dt_seconds` to `0.1`; streaming state via `accumulators` (fractional phase) and optional `pending_spikes` |
 
-Other encoders may still panic on invalid ranges in `new`; expanding Result constructors is tracked as LIM-809.
+### Rate / Poisson helpers
+
+- `poisson::probability_from_rate_hz(rate_hz, dt_seconds)` → per-bin Poisson probability (`exp_m1` for tiny products)
+- `PoissonEncoder::encode_rate_hz` / `encode_rate_hz_step` — rate path using that helper
 
 ## `ndarray` helpers (feature `ndarray`)
 
@@ -148,5 +157,6 @@ when present), and modulators needed for typical usage. RNG helpers live in
 
 ---
 
-*Last updated: July 16, 2026*
+*Last updated: July 24, 2026*
 *Updated by: Grok Build agent: Grok 4.5*
+*Crate tip reference: `8fff049` (main, through PR #57)*

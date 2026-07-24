@@ -14,12 +14,13 @@ global xorshift seed on an `AtomicU64`.
 
 | Encoder | Role of randomness |
 |---------|-------------------|
-| `RateEncoder` | Batch path: spike if unit float &lt; firing probability (rate-style intensity coding [1][2]) |
+| `RateEncoder` | Batch path: spike if unit float &lt; Poisson probability `1-exp(-rate_hz·dt)` (rate-style intensity coding [1][2]); streaming `encode_step` is deterministic (phase + pending queue, no sample) |
 | `PopulationEncoder` | Spike if unit float &lt; Gaussian tuning rate (population / ensemble representation [1][2]) |
 | `PoissonEncoder` | Independent Bernoulli draws per step (stochastic train generation) |
 
-Streaming `RateEncoder::encode_step` is accumulator-based and does not sample
-per step; batch `encode` does. Pure rate codes have known limits in biology and
+Streaming `RateEncoder::encode_step` uses a fractional phase plus exact whole-spike
+queue and does **not** sample per step; batch `encode` does (Poisson probability
+from rate × `dt_seconds`). Pure rate codes have known limits in biology and
 theory ([4]); this library still offers temporal, latency, and phase encoders
 when timing matters more than average rate.
 
@@ -124,5 +125,6 @@ can fail at link or runtime.
 
 ---
 
-*Last updated: July 15, 2026*
+*Last updated: July 24, 2026*
 *Updated by: Grok Build agent: Grok 4.5*
+*Crate tip reference: `8fff049` (main, through PR #57)*
