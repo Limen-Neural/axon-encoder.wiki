@@ -1,5 +1,9 @@
 # Encoding Strategies
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 All public encoders implement `Encoder`. Prefer `try_new` where available.
 
 | Encoder | Idea | Key params |

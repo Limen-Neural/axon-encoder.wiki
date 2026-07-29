@@ -1,5 +1,9 @@
 # Overview
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 Wiki map for **Limen-Neural/axon-encoder**, grounded in package `main` @ `2c13ba9` (v0.4.0).
 
 **Cubic wiki** (topology reference, source commit `2c13ba9`):  

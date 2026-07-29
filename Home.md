@@ -1,5 +1,9 @@
 # axon-encoder
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 **Flexible sensory encoding for spiking neural networks — continuous data → spike events.**
 
 **Version:** 0.4.0 | **Edition:** 2024 | **License:** MIT OR Apache-2.0

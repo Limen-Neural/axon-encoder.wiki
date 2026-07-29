@@ -1,5 +1,9 @@
 # Randomness and Reproducibility
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 **Module:** `src/rng.rs`
 
 Stochastic encoders (`RateEncoder` batch, `PopulationEncoder`, `PoissonEncoder`) sample unit floats in `[0, 1)`:

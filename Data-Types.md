@@ -1,5 +1,9 @@
 # Data Types
 
+![Wiki hero](assets/hero-16x9.jpg)
+
+*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
+
 ## Spike / output
 
 | Type | Role |
