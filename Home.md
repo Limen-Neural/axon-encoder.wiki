@@ -1,68 +1,63 @@
-# Axon Encoder Wiki
+# axon-encoder
 
-`axon-encoder` is a Rust library for translating continuous values into spike-based representations for spiking neural networks.
+**Flexible sensory encoding for spiking neural networks — continuous data → spike events.**
 
-**Version:** 0.4.0 | **Language:** Rust (Edition 2024) | **License:** MIT OR Apache-2.0
+**Version:** 0.4.0 | **Edition:** 2024 | **License:** MIT OR Apache-2.0
 
-## What This Library Covers
+Bridge between analog telemetry/sensor streams and event-driven SNN inputs. Deterministic and stochastic encoders, neuromodulator gain curves, optional `ndarray` / `serde` features. Not an SNN simulator, plasticity engine, or FPGA backend.
 
-- Deterministic and probabilistic sensory encoders
-- Batch and streaming conversion paths through the `Encoder` trait
-- Utility spike generators such as `PoissonEncoder`
-- Core data types such as `SpikeEvent`, `EncodedOutput`, and `EncoderConfig`
-- Neuromodulator-driven gain curves for dynamic encoding modulation
-- Object-safe `ModulatedEncoder` trait on main (PR #54) plus inherent modulator methods
-- Explicit rate/time semantics: `RateEncoder` `dt_seconds` and Poisson `encode_rate_hz` (PR #57)
-- Fallible `try_new` constructors on main encoders (PR #55 / LIM-809)
-- Optional `ndarray` view helpers (`NdarrayEncoderExt`, feature-gated)
-- Serde support for serialization and deserialization (feature-gated)
-- Thread-local `rand` sampling for stochastic encoders (see Randomness page)
+## Features
+
+| Area | Capability |
+|------|------------|
+| Encoders | Rate, Delta, Temporal, Population, Predictive, Derivative, Latency, Phase |
+| Stochastic | Poisson + rate sampling via thread-local `rand` |
+| Traits | `Encoder`, object-safe `ModulatedEncoder` |
+| Validation | Fallible `try_new` → `EncoderError` |
+| Time | Explicit `dt_seconds` on rate / Poisson Hz paths |
+| Features | `ndarray`, `serde`; empty `cuda` flag reserved |
 
 ## Start Here
 
-- [Getting Started](Getting-Started)
-- [Encoding Strategies](Encoding-Strategies)
-- [Neuromodulation](Neuromodulation)
-- [Randomness and Reproducibility](Randomness-and-Reproducibility)
-- [API and Extensions](API-and-Extensions)
-- [Performance and Hardware](Performance-and-Hardware)
+| Page | Description |
+|------|-------------|
+| [Overview](Overview) | Wiki map + Cubic outline |
+| [Getting Started](Getting-Started) | Install, quick start, dt semantics |
+| [Architecture](Architecture) | Owns / does not own |
+| [Encoder Trait](Encoder-Trait) | `Encoder` + `ModulatedEncoder` |
+| [Data Types](Data-Types) | SpikeEvent, EncodedOutput, config |
+| [Encoding Strategies](Encoding-Strategies) | All encoders |
+| [Neuromodulation](Neuromodulation) | Gains and modulators |
+| [Randomness and Reproducibility](Randomness-and-Reproducibility) | RNG |
+| [Error Handling](Error-Handling) | EncoderError |
+| [API and Extensions](API-and-Extensions) | Features, custom encoders |
+| [Examples](Examples) | Gallery |
+| [Performance and Hardware](Performance-and-Hardware) | Benches, REVIEW gate |
+| [CI and Quality](CI-and-Quality) | Workflows |
+| [WASM](WASM) | WebAssembly notes |
+| [Ecosystem](Ecosystem) | Sibling crates |
+| [Glossary](Glossary) | Terms |
 
-## Available Surfaces On `main`
+## Quick start
 
-### Encoders
+```rust
+use axon_encoder::prelude::*;
 
-- `RateEncoder` — Analog → rate in **Hz** with explicit `dt_seconds` (batch Poisson `p`; streaming phase + pending queue; batch samples via `rand`)
-- `DeltaEncoder` — Fires on absolute change exceeding threshold
-- `TemporalEncoder` — Fires when recent behavior diverges from older behavior
-- `PopulationEncoder` — Distributed representation via Gaussian tuning curves (samples via `rand`)
-- `PredictiveEncoder` — Fires on prediction error (anomaly detection); causal warm-up; `new`/`try_new` return `Result`
-- `DerivativeEncoder` — Produces positive/negative spikes on signed jumps
-- `LatencyEncoder` — Encodes values as latency-coded spike times (v0.4.0)
-- `PhaseEncoder` — Phase-locked spikes within oscillation cycles (v0.4.0)
-- `PoissonEncoder` — Stochastic trains from probability **or** rate_hz × dt (samples via `rand`)
+let mut encoder = RateEncoder::try_new(5.0, 100.0, (0.0, 1.0), 0.010)
+    .expect("valid RateEncoder");
+let input: Vec<f32> = (0..256).map(|i| i as f32 / 255.0).collect();
+let output = encoder.encode(&input);
+```
 
-### Neuromodulation (v0.4.0)
+## License
 
-- `NeuroModulators` — Dopamine, cortisol, acetylcholine, tempo levels
-- `GainCurve` — Input-output mapping for modulator levels
-- `ModulatorGainCurves` — Per-modulator gain curve configuration
-- `NeuromodulatorGainCurves` — Composed gain curves for all modulators
-- `EncodingGains` — Scales for threshold, sensitivity, firing rate, latency (`sanitize` is public for implementors)
-- Inherent `encode_with_modulators` / `encode_step_with_modulators` on main encoders (not `DerivativeEncoder`)
-- `ModulatedEncoder` — object-safe trait + dyn dispatch (PR #54, on main)
+Dual-licensed under MIT or Apache-2.0 at your option.
 
-### Integration
-
-- **`serde`** — Serialization for core types and encoders (feature-gated)
-- **`ndarray`** — `NdarrayEncoderExt` for `ArrayView1` / `ArrayView2` helpers (feature-gated; consumers also declare `ndarray`)
-- **`cuda`** — Empty feature flag reserved (no GPU backend on main)
-
-## Local quality bar
-
-Before calling a PR merge-ready, run the suite in [Performance and Hardware](Performance-and-Hardware#local-verification-reviewmd) (fmt, locked tests, serde feature matrix, clippy, examples, allocation/Criterion smokes). Verified through tip `8fff049` (PR #57): examples pass; allocations healthy; Criterion has no multi-x regressions (Rate batch path slightly heavier after f64 rate math / `exp_m1`; step path improved vs local baseline).
 
 ---
 
-*Last updated: July 24, 2026*
-*Updated by: Grok Build agent: Grok 4.5*
-*Crate tip reference: `8fff049` (main, through PR #57)*
+*Last updated: July 29, 2026*
+*Updated by: Grok Build: Grok 4.5*
+*Package tip reference: `2c13ba9` (main, v0.4.0)*
+*Cubic wiki outline: [page-home](https://www.cubic.dev/wikis/Limen-Neural/axon-encoder?page=page-home)*
+
