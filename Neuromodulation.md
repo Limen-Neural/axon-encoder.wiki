@@ -37,11 +37,10 @@ encoder.encode_step_with_modulators(&input, &modulators, &gain_curves);
 - [Encoder Trait](Encoder-Trait)
 - [Testing](https://github.com/Limen-Neural/axon-encoder/blob/main/tests/modulated_encoder_tests.rs)
 
-
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `2c13ba9` (main, v0.4.0)*
-*Cubic wiki outline: [page-home](https://www.cubic.dev/wikis/Limen-Neural/axon-encoder?page=page-home)*
-
+*Last updated: 2026-08-13*
+*Updated by: Grok Build: Grok 4.6 (xhigh)*
+*Package tip reference: `102946f` (main, v0.4.0 — crates.io + GHCR)*
+*Cubic: [page-home](https://www.cubic.dev/wikis/Limen-Neural/axon-encoder?page=page-home) (outdated vs publish; topology only)*
+*Devin DeepWiki: [axon-encoder](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/axon-encoder?branch=main) @ `102946f`*

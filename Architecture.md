@@ -9,22 +9,22 @@
 - Sensory encoding algorithms (rate, delta, temporal, population, predictive, derivative, latency, phase)
 - Continuous → spike event translation
 - Deterministic and stochastic (Poisson) pipelines
-- Neuromodulator gain evaluation for encoding scales
+- Encoding-local gain evaluation (`EncodingGains`, optional named modulator bags)
 - Optional ndarray view helpers / serde (feature-gated)
 
 ## Does not own
 
-| Concern | Elsewhere |
-|---------|-----------|
-| SNN simulation / STDP / network topology | synaptic-mesh, plasticity-lab, neuromod |
-| Domain experiments (finance, mining) | Application crates |
-| FPGA / ASIC / GPU backends | silicon-bridge, myelin-accelerator |
+- Full SNN simulation, network topology, or synaptic plasticity (STDP)
+- Long-horizon biological neuromodulator *dynamics* or reward loops (this crate only provides encoding-local gain helpers)
+- FPGA / ASIC / GPU device bindings
+
+Apps that need both encoding and a separate neuromodulator runtime combine them with an **adapter** that maps external state into `EncodingGains`. Neither crate should depend on the other. See [Ecosystem](Ecosystem).
 
 ## Design principles
 
-- **Simplicity & focus** — encoding only  
-- **Performance** — tight encode loops, minimal alloc  
-- **Accessibility** — prelude, examples, fallible constructors  
+- **Simplicity & focus** — encoding only
+- **Performance** — tight encode loops, minimal alloc
+- **Accessibility** — prelude, examples, fallible constructors
 
 ## Module map
 
@@ -45,12 +45,12 @@ src/
 
 - [Encoder Trait](Encoder-Trait)
 - [Ecosystem](Ecosystem)
-
+- [Neuromodulation](Neuromodulation)
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `2c13ba9` (main, v0.4.0)*
-*Cubic wiki outline: [page-home](https://www.cubic.dev/wikis/Limen-Neural/axon-encoder?page=page-home)*
-
+*Last updated: 2026-08-13*
+*Updated by: Grok Build: Grok 4.6 (xhigh)*
+*Package tip reference: `102946f` (main, v0.4.0 — crates.io + GHCR)*
+*Cubic: [page-home](https://www.cubic.dev/wikis/Limen-Neural/axon-encoder?page=page-home) (outdated vs publish; topology only)*
+*Devin DeepWiki: [axon-encoder](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/axon-encoder?branch=main) @ `102946f`*

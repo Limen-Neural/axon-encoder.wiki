@@ -11,13 +11,14 @@
 | *(default empty)* | Core encoders + rand |
 | `ndarray` | `NdarrayEncoderExt` for `ArrayView1` / `ArrayView2` |
 | `serde` | Serialize core types / encoders |
-| `cuda` | Empty reserved flag (no GPU backend on main) |
+
+There is **no** `cuda` feature in 0.4.0.
 
 With `ndarray`, declare `ndarray` yourself so view types are in scope. Independent row encoding may require `Clone` on the encoder.
 
 ## Custom encoders
 
-Implement `Encoder` (and optionally `ModulatedEncoder`). Sanitize gains before applying scales. See cubic page *Creating Custom Encoders* for patterns.
+Implement `Encoder` (and optionally `ModulatedEncoder`). Sanitize gains before applying scales. See [Examples](Examples) and rustdoc for patterns.
 
 ## Prelude
 
@@ -31,12 +32,12 @@ Re-exports traits, encoders, modulators, poisson, types, and (if enabled) ndarra
 
 - [Encoder Trait](Encoder-Trait)
 - [Examples](Examples)
-
+- [Release Notes](Release-Notes)
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `2c13ba9` (main, v0.4.0)*
-*Cubic wiki outline: [page-home](https://www.cubic.dev/wikis/Limen-Neural/axon-encoder?page=page-home)*
-
+*Last updated: 2026-08-13*
+*Updated by: Grok Build: Grok 4.6 (xhigh)*
+*Package tip reference: `102946f` (main, v0.4.0 — crates.io + GHCR)*
+*Cubic: [page-home](https://www.cubic.dev/wikis/Limen-Neural/axon-encoder?page=page-home) (outdated vs publish; topology only)*
+*Devin DeepWiki: [axon-encoder](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/axon-encoder?branch=main) @ `102946f`*

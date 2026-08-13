@@ -6,9 +6,18 @@
 
 **Flexible sensory encoding for spiking neural networks — continuous data → spike events.**
 
-**Version:** 0.4.0 | **Edition:** 2024 | **License:** MIT OR Apache-2.0
+| | |
+|--|--|
+| **Version** | **0.4.0** (first crates.io release, experimental pre-1.0) |
+| **Tip (main)** | [`102946f`](https://github.com/Limen-Neural/axon-encoder/commit/102946f) |
+| **Tag** | [v0.4.0](https://github.com/Limen-Neural/axon-encoder/releases/tag/v0.4.0) |
+| **crates.io** | https://crates.io/crates/axon-encoder |
+| **docs.rs** | https://docs.rs/axon-encoder |
+| **Edition / MSRV** | 2024 / **Rust 1.97.1** |
+| **License** | MIT OR Apache-2.0 |
+| **Image** | `ghcr.io/limen-neural/axon-encoder:0.4.0` |
 
-Bridge between analog telemetry/sensor streams and event-driven SNN inputs. Deterministic and stochastic encoders, neuromodulator gain curves, optional `ndarray` / `serde` features. Not an SNN simulator, plasticity engine, or FPGA backend.
+Bridge between analog telemetry/sensor streams and event-driven SNN inputs. Deterministic and stochastic encoders, encoding-local gain curves, optional `ndarray` / `serde`. Not an SNN simulator, plasticity engine, or FPGA backend.
 
 ## Features
 
@@ -19,13 +28,14 @@ Bridge between analog telemetry/sensor streams and event-driven SNN inputs. Dete
 | Traits | `Encoder`, object-safe `ModulatedEncoder` |
 | Validation | Fallible `try_new` → `EncoderError` |
 | Time | Explicit `dt_seconds` on rate / Poisson Hz paths |
-| Features | `ndarray`, `serde`; empty `cuda` flag reserved |
+| Features | `ndarray`, `serde` (no `cuda` feature in 0.4.0) |
 
 ## Start Here
 
 | Page | Description |
 |------|-------------|
-| [Overview](Overview) | Wiki map + Cubic outline |
+| [Overview](Overview) | Dual sources (Cubic + Devin + package) + wiki map |
+| [Release Notes](Release-Notes) | v0.4.0 publish (crates.io, GHCR, tag) |
 | [Getting Started](Getting-Started) | Install, quick start, dt semantics |
 | [Architecture](Architecture) | Owns / does not own |
 | [Encoder Trait](Encoder-Trait) | `Encoder` + `ModulatedEncoder` |
@@ -37,12 +47,17 @@ Bridge between analog telemetry/sensor streams and event-driven SNN inputs. Dete
 | [API and Extensions](API-and-Extensions) | Features, custom encoders |
 | [Examples](Examples) | Gallery |
 | [Performance and Hardware](Performance-and-Hardware) | Benches, REVIEW gate |
-| [CI and Quality](CI-and-Quality) | Workflows |
+| [CI and Quality](CI-and-Quality) | Workflows, Docker publish |
 | [WASM](WASM) | WebAssembly notes |
-| [Ecosystem](Ecosystem) | Sibling crates |
+| [Ecosystem](Ecosystem) | Sibling crates (no mutual deps) |
 | [Glossary](Glossary) | Terms |
 
 ## Quick start
+
+```toml
+[dependencies]
+axon-encoder = "0.4"
+```
 
 ```rust
 use axon_encoder::prelude::*;
@@ -57,11 +72,10 @@ let output = encoder.encode(&input);
 
 Dual-licensed under MIT or Apache-2.0 at your option.
 
-
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `2c13ba9` (main, v0.4.0)*
-*Cubic wiki outline: [page-home](https://www.cubic.dev/wikis/Limen-Neural/axon-encoder?page=page-home)*
-
+*Last updated: 2026-08-13*
+*Updated by: Grok Build: Grok 4.6 (xhigh)*
+*Package tip reference: `102946f` (main, v0.4.0 — crates.io + GHCR)*
+*Cubic: [page-home](https://www.cubic.dev/wikis/Limen-Neural/axon-encoder?page=page-home) (outdated vs publish; topology only)*
+*Devin DeepWiki: [axon-encoder](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/axon-encoder?branch=main) @ `102946f`*

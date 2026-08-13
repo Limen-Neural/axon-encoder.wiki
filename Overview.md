@@ -4,44 +4,54 @@
 
 *Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
 
-Wiki map for **Limen-Neural/axon-encoder**, grounded in package `main` @ `2c13ba9` (v0.4.0).
+Wiki map for **Limen-Neural/axon-encoder**, grounded in package **main** @ `102946f` (crate **0.4.0**; tag `v0.4.0`).
 
-**Cubic wiki** (topology reference, source commit `2c13ba9`):  
-https://www.cubic.dev/wikis/Limen-Neural/axon-encoder?page=page-home
+## Dual outline sources
+
+| Source | URL / note |
+|--------|------------|
+| **Package (SoT)** | [README](https://github.com/Limen-Neural/axon-encoder/blob/main/README.md) · [docs.rs](https://docs.rs/axon-encoder) · [crates.io](https://crates.io/crates/axon-encoder) |
+| **Devin DeepWiki** | https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/axon-encoder?branch=main @ `102946f` (inspiration; 28 pages) |
+| **Cubic** | https://www.cubic.dev/wikis/Limen-Neural/axon-encoder?page=page-home — **outdated** (last keyed to `2c13ba9` / pre-publish). Kept as **legacy topology** only. Do not merge Cubic PR #59. |
+
+This GitHub wiki merges Cubic + Devin topologies with **package source of truth** after the first crates.io ship.
 
 ## One-line mission
 
-Convert continuous sensory / telemetry values into spike events with pluggable strategies, optional neuromodulation, and validated construction.
+Convert continuous sensory / telemetry values into spike events with pluggable strategies, optional encoding-local gains, and validated construction — not a full SNN simulator.
 
-## Cubic → GitHub page map
+## Outline merge (best of both)
 
-| Cubic section | GitHub wiki |
-|---------------|-------------|
-| Overview / sensory encoding / quickstart | Home, Overview, Getting Started |
-| Architecture / Encoder trait / data types | Architecture, Encoder Trait, Data Types |
-| Core & advanced encoders | Encoding Strategies |
-| Neuromodulation | Neuromodulation |
-| Stochastic / RNG | Randomness and Reproducibility |
-| Errors / ndarray / serde | Error Handling, API and Extensions |
-| Review / benches / tests / CI | Performance and Hardware, CI and Quality |
-| Custom encoders / examples | API and Extensions, Examples |
-| WASM | WASM |
+| Theme | Cubic (stale) | Devin (main @ 102946f) | GitHub page |
+|-------|---------------|------------------------|-------------|
+| Intro / install | Overview / quickstart | Overview, Getting Started | Home, Getting Started, **Release Notes** |
+| Boundaries | Architecture | Architecture and Design Principles, Sibling-Crate Adapter | Architecture, Ecosystem |
+| Traits / types / errors | Encoder trait, data types | Core Traits and Data Types | Encoder Trait, Data Types, Error Handling |
+| Encoders | Core & advanced | Encoder Implementations (rate…Poisson, EmbeddingRate) | Encoding Strategies |
+| Gains | Neuromodulation | Neuromodulation System | Neuromodulation |
+| RNG | Stochastic / RNG | RNG Subsystem | Randomness and Reproducibility |
+| ndarray / serde | Errors / features | ndarray Integration, Serialization | API and Extensions |
+| Examples | Custom / examples | Examples | Examples |
+| CI / Docker | Review / CI | Infrastructure, Docker, Quality | CI and Quality, Performance and Hardware |
+| WASM | WASM | — | WASM |
 
-## Recent mainline (through tip)
+## 0.4.0 snapshot
 
-| Change | Notes |
-|--------|--------|
-| PR #57 | Explicit `dt_seconds` for Rate + Poisson Hz APIs |
-| PR #56 | Predictive encoder causal warm-up / error fixes |
-| PR #55 | Fallible `try_new` constructors (LIM-809) |
-| PR #54 | Object-safe `ModulatedEncoder` |
-| #58 | ImgBot logo (docs only) |
+- First **crates.io** publish; install `axon-encoder = "0.4"` (`^0.4` → `< 0.5.0`)
+- Empty `cuda` feature **removed**
+- Triple-OS CI + MSRV **1.97.1** pin across Cargo / toolchain / Docker `FROM`
+- GHCR image `ghcr.io/limen-neural/axon-encoder:0.4.0` on `v*` tags (`:SHA` on main)
+- Sibling policy: no crate dependency either way; apps map state → `EncodingGains`
+- Full detail: [Release Notes](Release-Notes)
 
+## Page map
+
+See [Home](Home) start table.
 
 ---
 
-*Last updated: July 29, 2026*
-*Updated by: Grok Build: Grok 4.5*
-*Package tip reference: `2c13ba9` (main, v0.4.0)*
-*Cubic wiki outline: [page-home](https://www.cubic.dev/wikis/Limen-Neural/axon-encoder?page=page-home)*
-
+*Last updated: 2026-08-13*
+*Updated by: Grok Build: Grok 4.6 (xhigh)*
+*Package tip reference: `102946f` (main, v0.4.0 — crates.io + GHCR)*
+*Cubic: [page-home](https://www.cubic.dev/wikis/Limen-Neural/axon-encoder?page=page-home) (outdated vs publish; topology only)*
+*Devin DeepWiki: [axon-encoder](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/axon-encoder?branch=main) @ `102946f`*
