@@ -4,14 +4,14 @@
 
 *Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
 
-Wiki map for **Limen-Neural/axon-encoder**, grounded in package **main** @ `102946f` (crate **0.4.0**; tag `v0.4.0`).
+Wiki map for **Limen-Neural/axon-encoder**, grounded in package **main** @ `a562767` (crate **0.4.0**; tag `v0.4.0`).
 
 ## Dual outline sources
 
 | Source | URL / note |
 |--------|------------|
 | **Package (SoT)** | [README](https://github.com/Limen-Neural/axon-encoder/blob/main/README.md) · [docs.rs](https://docs.rs/axon-encoder) · [crates.io](https://crates.io/crates/axon-encoder) |
-| **Devin DeepWiki** | https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/axon-encoder?branch=main @ `102946f` (inspiration; 28 pages) |
+| **Devin DeepWiki** | https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/axon-encoder?branch=main @ `a562767` (inspiration; 28 pages) |
 | **Cubic** | https://www.cubic.dev/wikis/Limen-Neural/axon-encoder?page=page-home — **outdated** (last keyed to `2c13ba9` / pre-publish). Kept as **legacy topology** only. Do not merge Cubic PR #59. |
 
 This GitHub wiki merges Cubic + Devin topologies with **package source of truth** after the first crates.io ship.
@@ -39,7 +39,7 @@ Convert continuous sensory / telemetry values into spike events with pluggable s
 
 - First **crates.io** publish; install `axon-encoder = "0.4"` (`^0.4` → `< 0.5.0`)
 - Empty `cuda` feature **removed**
-- Triple-OS CI + MSRV **1.97.1** pin across Cargo / toolchain / Docker `FROM`
+- Triple-OS CI + MSRV **1.98.1** pin across Cargo / toolchain / Docker `FROM`
 - GHCR image `ghcr.io/limen-neural/axon-encoder:0.4.0` on `v*` tags (`:SHA` on main)
 - Sibling policy: no crate dependency either way; apps map state → `EncodingGains`
 - Full detail: [Release Notes](Release-Notes)
@@ -50,8 +50,8 @@ See [Home](Home) start table.
 
 ---
 
-*Last updated: 2026-08-13*
-*Updated by: Grok Build: Grok 4.6 (xhigh)*
-*Package tip reference: `102946f` (main, v0.4.0 — crates.io + GHCR)*
+*Last updated: 2026-09-16*
+*Updated by: KAI*
+*Package tip reference: `a562767` (main, v0.4.0 — crates.io + GHCR)*
 *Cubic: [page-home](https://www.cubic.dev/wikis/Limen-Neural/axon-encoder?page=page-home) (outdated vs publish; topology only)*
-*Devin DeepWiki: [axon-encoder](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/axon-encoder?branch=main) @ `102946f`*
+*Devin DeepWiki: [axon-encoder](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/axon-encoder?branch=main) @ `a562767`*

@@ -29,8 +29,8 @@ Prefer `try_new` in libraries/apps; reserve panicking `new` for quick examples.
 
 ---
 
-*Last updated: 2026-08-13*
-*Updated by: Grok Build: Grok 4.6 (xhigh)*
-*Package tip reference: `102946f` (main, v0.4.0 — crates.io + GHCR)*
+*Last updated: 2026-09-16*
+*Updated by: KAI*
+*Package tip reference: `a562767` (main, v0.4.0 — crates.io + GHCR)*
 *Cubic: [page-home](https://www.cubic.dev/wikis/Limen-Neural/axon-encoder?page=page-home) (outdated vs publish; topology only)*
-*Devin DeepWiki: [axon-encoder](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/axon-encoder?branch=main) @ `102946f`*
+*Devin DeepWiki: [axon-encoder](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/axon-encoder?branch=main) @ `a562767`*

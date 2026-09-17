@@ -4,12 +4,12 @@
 
 *Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
 
-Grounded in package **main** @ `102946f` and tag **[v0.4.0](https://github.com/Limen-Neural/axon-encoder/releases/tag/v0.4.0)**.
+Grounded in package **main** @ `a562767` and tag **[v0.4.0](https://github.com/Limen-Neural/axon-encoder/releases/tag/v0.4.0)**.
 
 | Pin | Value |
 |-----|--------|
 | crates.io / Cargo | `axon-encoder = "0.4"` (`^0.4` → `>= 0.4.0, < 0.5.0`) |
-| MSRV | **1.97.1** |
+| MSRV | **1.98.1** |
 | Edition | 2024 |
 | License | MIT OR Apache-2.0 |
 | docs.rs | https://docs.rs/axon-encoder |
@@ -54,8 +54,8 @@ First public packaging release. Published to [crates.io](https://crates.io/crate
 
 ---
 
-*Last updated: 2026-08-13*
-*Updated by: Grok Build: Grok 4.6 (xhigh)*
-*Package tip reference: `102946f` (main, v0.4.0 — crates.io + GHCR)*
+*Last updated: 2026-09-16*
+*Updated by: KAI*
+*Package tip reference: `a562767` (main, v0.4.0 — crates.io + GHCR)*
 *Cubic: [page-home](https://www.cubic.dev/wikis/Limen-Neural/axon-encoder?page=page-home) (outdated vs publish; topology only)*
-*Devin DeepWiki: [axon-encoder](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/axon-encoder?branch=main) @ `102946f`*
+*Devin DeepWiki: [axon-encoder](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/axon-encoder?branch=main) @ `a562767`*

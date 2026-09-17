@@ -17,6 +17,27 @@ All public encoders implement `Encoder`. Prefer `try_new` where available.
 | **LatencyEncoder** | Stronger → earlier spike time | max_latency, range |
 | **PhaseEncoder** | Value → phase bin in cycle | cycle_steps, range |
 | **PoissonEncoder** | Stochastic train from p or Hz×dt | steps; `encode_rate_hz(rate, dt)` |
+| **EmbeddingRateEncoder** | Integrate-and-fire rate encoder over persistent per-channel membrane potentials (#81) | `num_channels`, `EmbeddingEncoderConfig { v_th }` |
+
+## `EmbeddingRateEncoder` notes
+
+Unified with the primary `Encoder` API in #81 (no separate state object):
+`EmbeddingRateEncoder::try_new(num_channels, config)` + `encode` / `encode_step` /
+`encode_into`. Per-channel membrane potentials persist across **every** call —
+batch and streaming share one accumulate-and-fire path.
+
+- One call is one tick: every spike lands at `TickOffset::ZERO`. The encoder
+  reports *whether* a channel crossed threshold in the step, not *when* within
+  it. Ticks are dimensionless — the config carries no `dt`.
+- Soft reset: subtract the effective threshold after a spike, with a hard
+  `0.0` fallback when the subtraction would be an `f32` no-op.
+- Non-finite inputs are dropped rather than stored (a stored `NaN` would
+  silence or pin a channel forever).
+- Implements `ModulatedEncoder`: the sanitized `threshold_scale` maps onto the
+  effective firing threshold (`> 1.0` raises `v_th` and reduces spiking;
+  `0.0` makes every non-negative accumulation spike immediately).
+- Serde-checkpointable: membrane potentials serialize, so a session can resume
+  mid-stream (#86).
 
 ## Selection guide
 
@@ -43,8 +64,8 @@ Rate, Population, and Poisson draw unit floats via `axon_encoder::rng` (thread-l
 
 ---
 
-*Last updated: 2026-08-13*
-*Updated by: Grok Build: Grok 4.6 (xhigh)*
-*Package tip reference: `102946f` (main, v0.4.0 — crates.io + GHCR)*
+*Last updated: 2026-09-16*
+*Updated by: KAI*
+*Package tip reference: `a562767` (main, v0.4.0 — crates.io + GHCR)*
 *Cubic: [page-home](https://www.cubic.dev/wikis/Limen-Neural/axon-encoder?page=page-home) (outdated vs publish; topology only)*
-*Devin DeepWiki: [axon-encoder](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/axon-encoder?branch=main) @ `102946f`*
+*Devin DeepWiki: [axon-encoder](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/axon-encoder?branch=main) @ `a562767`*

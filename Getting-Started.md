@@ -28,7 +28,7 @@ ndarray = "0.16" # declare yourself so ArrayView types are in scope
 axon-encoder = { git = "https://github.com/Limen-Neural/axon-encoder.git" }
 ```
 
-Requires **Rust 1.97.1+** (edition 2024). See `rust-version` in the crate `Cargo.toml`.
+Requires **Rust 1.98.1+** (edition 2024). See `rust-version` in the crate `Cargo.toml`.
 
 ```bash
 cargo test --all-features
@@ -75,8 +75,8 @@ let train = p.encode_rate_hz(50.0, 0.001); // rate_hz, dt_seconds
 
 ---
 
-*Last updated: 2026-08-13*
-*Updated by: Grok Build: Grok 4.6 (xhigh)*
-*Package tip reference: `102946f` (main, v0.4.0 — crates.io + GHCR)*
+*Last updated: 2026-09-16*
+*Updated by: KAI*
+*Package tip reference: `a562767` (main, v0.4.0 — crates.io + GHCR)*
 *Cubic: [page-home](https://www.cubic.dev/wikis/Limen-Neural/axon-encoder?page=page-home) (outdated vs publish; topology only)*
-*Devin DeepWiki: [axon-encoder](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/axon-encoder?branch=main) @ `102946f`*
+*Devin DeepWiki: [axon-encoder](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/axon-encoder?branch=main) @ `a562767`*

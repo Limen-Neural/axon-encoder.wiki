@@ -9,11 +9,11 @@
 | | |
 |--|--|
 | **Version** | **0.4.0** (first crates.io release, experimental pre-1.0) |
-| **Tip (main)** | [`102946f`](https://github.com/Limen-Neural/axon-encoder/commit/102946f) |
+| **Tip (main)** | [`a562767`](https://github.com/Limen-Neural/axon-encoder/commit/a562767) |
 | **Tag** | [v0.4.0](https://github.com/Limen-Neural/axon-encoder/releases/tag/v0.4.0) |
 | **crates.io** | https://crates.io/crates/axon-encoder |
 | **docs.rs** | https://docs.rs/axon-encoder |
-| **Edition / MSRV** | 2024 / **Rust 1.97.1** |
+| **Edition / MSRV** | 2024 / **Rust 1.98.1** |
 | **License** | MIT OR Apache-2.0 |
 | **Image** | `ghcr.io/limen-neural/axon-encoder:0.4.0` |
 
@@ -23,9 +23,11 @@ Bridge between analog telemetry/sensor streams and event-driven SNN inputs. Dete
 
 | Area | Capability |
 |------|------------|
-| Encoders | Rate, Delta, Temporal, Population, Predictive, Derivative, Latency, Phase |
+| Encoders | Rate, Delta, Temporal, Population, Predictive, Derivative, Latency, Phase, EmbeddingRate |
+| Sinks | `SpikeSink` + `encode_into` / `encode_step_into` — allocation-reusing spike output |
+| Time | Call-relative `TickOffset` timestamps, `Timebase`, `TimeCursor` (checked arithmetic) |
 | Stochastic | Poisson + rate sampling via thread-local `rand` |
-| Traits | `Encoder`, object-safe `ModulatedEncoder` |
+| Traits | `Encoder`, object-safe `ModulatedEncoder`, object-safe `SpikeSink` |
 | Validation | Fallible `try_new` → `EncoderError` |
 | Time | Explicit `dt_seconds` on rate / Poisson Hz paths |
 | Features | `ndarray`, `serde` (no `cuda` feature in 0.4.0) |
@@ -74,8 +76,8 @@ Dual-licensed under MIT or Apache-2.0 at your option.
 
 ---
 
-*Last updated: 2026-08-13*
-*Updated by: Grok Build: Grok 4.6 (xhigh)*
-*Package tip reference: `102946f` (main, v0.4.0 — crates.io + GHCR)*
+*Last updated: 2026-09-16*
+*Updated by: KAI*
+*Package tip reference: `a562767` (main, v0.4.0 — crates.io + GHCR)*
 *Cubic: [page-home](https://www.cubic.dev/wikis/Limen-Neural/axon-encoder?page=page-home) (outdated vs publish; topology only)*
-*Devin DeepWiki: [axon-encoder](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/axon-encoder?branch=main) @ `102946f`*
+*Devin DeepWiki: [axon-encoder](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/axon-encoder?branch=main) @ `a562767`*
