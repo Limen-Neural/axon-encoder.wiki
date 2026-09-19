@@ -6,12 +6,44 @@
 
 *Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
 
-> Mirrored from **Devin DeepWiki** (generated 2026-09-19, commit `0ba9ee36`, branch `main`),
-> mirrored by **Devin (Cognition)** 2026-09-18 against `main` @ `0ba9ee3`.
->
+**Flexible sensory encoding for spiking neural networks — continuous data → spike events.**
+
+
+
+
+| | |
+|--|--|
+| **Version** | **0.4.0** (first crates.io release, experimental pre-1.0) |
+| **Tip (main)** | [`0ba9ee3`](https://github.com/Limen-Neural/axon-encoder/commit/0ba9ee3) |
+| **Tag** | [v0.4.0](https://github.com/Limen-Neural/axon-encoder/releases/tag/v0.4.0) |
+| **crates.io** | https://crates.io/crates/axon-encoder |
+| **docs.rs** | https://docs.rs/axon-encoder |
+| **Edition / MSRV** | 2024 / **Rust 1.98.1** |
+| **License** | MIT OR Apache-2.0 |
+| **Image** | `ghcr.io/limen-neural/axon-encoder:0.4.0` |
+
+> Mirrored from **Devin DeepWiki** (generated 2026-09-19, commit `0ba9ee36`, branch `main`) by **Devin (Cognition)** against `main` @ `0ba9ee3`.
 > Source: [Devin wiki](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/axon-encoder?branch=main)
 
-## Pages
+## Start here
+
+| Section | What's inside |
+|---------|---------------|
+| [1. Overview](1-Overview) | The library is designed to be unopinionated regarding the specific SNN simulator or hardware backend used, foc… |
+| [2. Core Traits and Data Types](2-Core-Traits-and-Data-Types) | This page provides an overview of the foundational abstractions in axon-encoder. These traits, output types, t… |
+| [3. Encoder Implementations](3-Encoder-Implementations) | This page provides an overview of the concrete encoder implementations available in axon-encoder. These encode… |
+| [4. Neuromodulation System](4-Neuromodulation-System) | The Neuromodulation System in axon-encoder provides a biologically-inspired framework for dynamically adjustin… |
+| [5. ndarray Integration](5-ndarray-Integration) | The axon-encoder crate provides optional integration with the ndarray ecosystem via the ndarray feature gate [… |
+| [6. Serialization and State Persistence](6-Serialization-and-State-Persistence) | The axon-encoder library provides comprehensive support for persisting encoder configurations and internal sta… |
+| [7. RNG Subsystem](7-RNG-Subsystem) | The axonencoder::rng module provides a centralized abstraction for random number generation used across stocha… |
+| [8. Examples](8-Examples) | This page provides a high-level guide to all 11 example programs located in the examples/ directory of axon-en… |
+| [9. Performance and Benchmarks](9-Performance-and-Benchmarks) | The axon-encoder library includes a comprehensive benchmarking suite designed to measure throughput and memory… |
+| [10. Infrastructure and CI](10-Infrastructure-and-CI) | The axon-encoder project employs a rigorous CI/CD infrastructure designed to ensure cross-platform compatibili… |
+| [11. Testing and Validation](11-Testing-and-Validation) | The axon-encoder integration test suite, housed within the tests/ directory, ensures functional correctness, z… |
+| [12. Glossary](12-Glossary) | This glossary defines the core concepts, traits, and domain-specific terminology used throughout the axon-enco… |
+
+<details>
+<summary><b>Full index</b> — 43 pages</summary>
 
 - [1. Overview](1-Overview)
 - [1.1. Getting Started](1.1-Getting-Started)
@@ -56,3 +88,11 @@
 - [11.1. Behavioral and Sink Tests](11.1-Behavioral-and-Sink-Tests)
 - [11.2. Time Semantics, Public API, and Checkpoint Tests](11.2-Time-Semantics-Public-API-and-Checkpoint-Tests)
 - [12. Glossary](12-Glossary)
+
+</details>
+
+---
+
+*Last updated: 2026-09-18*
+*Updated by: Devin (Cognition)*
+*Package tip reference: `0ba9ee3` (main)*
