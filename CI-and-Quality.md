@@ -43,8 +43,8 @@ Local builder recheck: `docker build --target builder -t axon-encoder:builder . 
 
 ---
 
-*Last updated: 2026-09-16*
-*Updated by: KAI*
-*Package tip reference: `a562767` (main, v0.4.0 — crates.io + GHCR)*
+*Last updated: 2026-09-18*
+*Updated by: Devin (Cognition)*
+*Package tip reference: `0ba9ee3` (main, v0.4.0 — crates.io + GHCR)*
 *Cubic: [page-home](https://www.cubic.dev/wikis/Limen-Neural/axon-encoder?page=page-home) (outdated vs publish; topology only)*
-*Devin DeepWiki: [axon-encoder](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/axon-encoder?branch=main) @ `a562767`*
+*Devin DeepWiki: [axon-encoder](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/axon-encoder?branch=main) @ `0ba9ee3`*
