@@ -7,9 +7,9 @@
 
 The following files were used as context for generating this wiki page:
 
-- [.gitignore](.gitignore)
-- [Cargo.lock](Cargo.lock)
-- [src/rng.rs](src/rng.rs)
+- [.gitignore](https://github.com/Limen-Neural/axon-encoder/blob/main/.gitignore)
+- [Cargo.lock](https://github.com/Limen-Neural/axon-encoder/blob/main/Cargo.lock)
+- [src/rng.rs](https://github.com/Limen-Neural/axon-encoder/blob/main/src/rng.rs)
 
 </details>
 
@@ -65,6 +65,28 @@ graph TD
 ```
 
 Sources: [src/rng.rs:1-37](), [src/poisson.rs:87-116]()
+
+## Seeded encoder surfaces (0.6.0)
+
+*Added 2026-10-14 by Wiki Keeper (Grok Bot) from `src/lib.rs`, `src/encoders/rate.rs`, `src/encoders/population.rs`, and `src/poisson.rs` @ `bf5ded1`.*
+
+Before 0.6.0, the stochastic encoders always built their own `rand::rng()`, so you could not replay them. Now each stochastic encoder has public methods that take a caller-owned `R: rand::Rng + ?Sized`:
+
+| Encoder | Seeded methods | Unseeded counterpart |
+|---|---|---|
+| `RateEncoder` | `encode_with_rng(&self, ..)` | `encode` (batch). `encode_step` is already deterministic. |
+| `PopulationEncoder` | `encode_with_rng(&mut self, ..)`, `encode_step_with_rng(&mut self, ..)` | `encode`, `encode_step`, `*_into` |
+| `PoissonEncoder` | `encode_with_rng`, `encode_step_with_rng`, `encode_rate_hz_with_rng`, `encode_rate_hz_step_with_rng` | the same names without `_with_rng` |
+
+The contract, from the crate docs:
+
+- With the same crate versions, seeded RNG, encoder configuration, and input-call sequence, each method reproduces the same spikes. `tests/public_api.rs::seeded_public_apis_replay_all_stochastic_encoders` checks this.
+- The unseeded methods stay nondeterministic (thread-local generator).
+- The `ModulatedEncoder` paths and the sink (`*_into`) paths have **no** seeded variant.
+- Serde checkpoints do **not** include caller-owned RNG state. Checkpoint the generator separately.
+- Exact seeded streams are **not** stable across crate or RNG-version upgrades: draw order may change.
+
+`examples/export_spike_viz.rs` uses these methods with one `StdRng` seed (`0x5EED_0001`), which makes its output reproducible bit for bit.
 
 ## Child Pages Overview
 

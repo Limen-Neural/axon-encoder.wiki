@@ -7,14 +7,17 @@
 
 The following files were used as context for generating this wiki page:
 
-- [benches/allocations.rs](benches/allocations.rs)
-- [benches/encoders.rs](benches/encoders.rs)
+- [benches/allocations.rs](https://github.com/Limen-Neural/axon-encoder/blob/main/benches/allocations.rs)
+- [benches/encoders.rs](https://github.com/Limen-Neural/axon-encoder/blob/main/benches/encoders.rs)
 
 </details>
 
 
 
 The `axon-encoder` library includes a comprehensive benchmarking suite designed to measure throughput and memory allocation behavior across various encoding paradigms. These benchmarks ensure that the library meets its goals of high-performance streaming and zero-allocation steady-state operation.
+
+> [!NOTE]
+> **0.6.0 coverage (PR #103, LIM-1392; checked 2026-10-14 by Wiki Keeper (Grok Bot) at `bf5ded1`).** `encoders` now also covers `PhaseEncoder::{encode, encode_step, encode_into}`, `DerivativeEncoder::{encode, encode_step, encode_step_into}`, `EmbeddingRateEncoder::{encode, encode_step, encode_step_into}`, and `RateEncoder::encode_into`. `allocations` adds returning-path rows for every encoder plus Derivative, Phase, and EmbeddingRate rows. Neither suite benchmarks `StreamingEncoder`. Read `docs/BENCHMARKS.md` before comparing numbers. Different encoders do different work, so do not rank them by headline figures. Report spike counts next to allocation counts, and treat stochastic paths as distributions. PR #100 also made the one-spike-per-channel encoders (Delta, Derivative, Phase, EmbeddingRate) `reserve` sink capacity up front.
 
 ## Benchmark Suites
 

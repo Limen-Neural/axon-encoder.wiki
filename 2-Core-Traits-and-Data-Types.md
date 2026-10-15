@@ -7,9 +7,9 @@
 
 The following files were used as context for generating this wiki page:
 
-- [examples/rate_encoding.rs](examples/rate_encoding.rs)
-- [src/lib.rs](src/lib.rs)
-- [src/types.rs](src/types.rs)
+- [examples/rate_encoding.rs](https://github.com/Limen-Neural/axon-encoder/blob/main/examples/rate_encoding.rs)
+- [src/lib.rs](https://github.com/Limen-Neural/axon-encoder/blob/main/src/lib.rs)
+- [src/types.rs](https://github.com/Limen-Neural/axon-encoder/blob/main/src/types.rs)
 
 </details>
 
@@ -28,7 +28,7 @@ The following diagram maps high-level neuromorphic concepts to their specific im
 **Neuromorphic Mapping**
 ```mermaid
 graph TD
-    subgraph "NaturalLanguageSpace"["Natural Language Space"]
+    subgraph NaturalLanguageSpace["Natural Language Space"]
         A["Analog Signal"]
         B["Spike Event"]
         C["Neuromodulation"]
@@ -36,7 +36,7 @@ graph TD
         E["Spike Sink"]
     end
 
-    subgraph "CodeEntitySpace"["Code Entity Space"]
+    subgraph CodeEntitySpace["Code Entity Space"]
         A1["&[f32] / ndarray::Array"]
         B1["types::SpikeEvent"]
         C1["modulators::EncodingGains"]
@@ -71,7 +71,7 @@ Standardization of output is achieved through the `types` module, ensuring that 
 | Type | Purpose | Key Fields |
 | :--- | :--- | :--- |
 | `SpikeEvent` | Represents a single discrete firing event. | `channel`, `timestamp`, `polarity` |
-| `EncodedOutput` | Container for spikes and dense embeddings generated in a cycle. | `spikes`, `embeddings` |
+| `EncodedOutput` | Container for the spikes from one call, plus an optional dense-vector slot for custom encoders. Built-in encoders leave it `None`. | `spikes`, `embeddings` |
 
 **Data Flow Diagram**
 ```mermaid
@@ -79,7 +79,7 @@ graph LR
     Input["&[f32] (Analog Input)"] --> E["Encoder::encode()"]
     E --> Out["types::EncodedOutput"]
     
-    subgraph "EncodedOutputStructure"["EncodedOutput Structure"]
+    subgraph EOS["EncodedOutput Structure"]
         Out --> S["spikes: Vec<SpikeEvent>"]
         Out --> Emb["embeddings: Option<Vec<f32>>"]
     end
@@ -115,12 +115,20 @@ Sources: [src/lib.rs:61-67](), [src/lib.rs:118-121]()
 
 ---
 
+### StreamingEncoder (0.6.0)
+
+`axon_encoder::streaming` adds `StreamingEncoder`, `FlushPolicy`, `FlushReason`, `SpikeBatch`, `BatchSink`, `StepReport`, and `FlushReport`. `error` adds `StreamingError`. All are in the prelude. It is a bounded, policy-driven buffer around a borrowed `Encoder`. See [StreamingEncoder: Bounded Buffering and Flush Policies](2.6-StreamingEncoder-Bounded-Buffering-and-Flush-Policies).
+
+---
+
 ### Error Handling and Validation
 
 `axon-encoder` employs a robust error system to ensure numerical stability and valid configurations. The `EncoderError` enum handles issues ranging from dimension mismatches to invalid rate orders [src/error.rs:1-40]().
 
 *   **Validation Utilities**: The crate provides internal helpers to ensure parameters meet physical and architectural constraints.
 *   **Channel Caps**: The library enforces strict limits on channel counts to ensure compatibility with `u16` identifiers [src/error.rs:1-40]().
+
+Runtime streaming failures use a separate `StreamingError` (`Backpressure`, `SequenceExhausted`).
 
 For details on error variants, validation helpers, and the `try_new` construction pattern, see [Error Handling and Validation](#2.3).
 

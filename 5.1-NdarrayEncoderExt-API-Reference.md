@@ -7,8 +7,8 @@
 
 The following files were used as context for generating this wiki page:
 
-- [examples/ndarray_encoding.rs](examples/ndarray_encoding.rs)
-- [src/ndarray_ext.rs](src/ndarray_ext.rs)
+- [examples/ndarray_encoding.rs](https://github.com/Limen-Neural/axon-encoder/blob/main/examples/ndarray_encoding.rs)
+- [src/ndarray_ext.rs](https://github.com/Limen-Neural/axon-encoder/blob/main/src/ndarray_ext.rs)
 
 </details>
 

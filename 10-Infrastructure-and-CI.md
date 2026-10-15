@@ -7,11 +7,11 @@
 
 The following files were used as context for generating this wiki page:
 
-- [.deepsource.toml](.deepsource.toml)
-- [.github/workflows/ci.yml](.github/workflows/ci.yml)
-- [LICENSE-APACHE-2.0](LICENSE-APACHE-2.0)
-- [LICENSE-MIT](LICENSE-MIT)
-- [rust-toolchain.toml](rust-toolchain.toml)
+- [.deepsource.toml](https://github.com/Limen-Neural/axon-encoder/blob/main/.deepsource.toml)
+- [.github/workflows/ci.yml](https://github.com/Limen-Neural/axon-encoder/blob/main/.github/workflows/ci.yml)
+- [LICENSE-APACHE-2.0](https://github.com/Limen-Neural/axon-encoder/blob/main/LICENSE-APACHE-2.0)
+- [LICENSE-MIT](https://github.com/Limen-Neural/axon-encoder/blob/main/LICENSE-MIT)
+- [rust-toolchain.toml](https://github.com/Limen-Neural/axon-encoder/blob/main/rust-toolchain.toml)
 
 </details>
 
@@ -23,6 +23,9 @@ For details on each sub-topic, refer to the child pages:
 - CI Pipeline and MSRV Enforcement: [CI Pipeline and MSRV Enforcement](#10.1)
 - Docker and Dev Container: [Docker and Dev Container](#10.2)
 - Code Quality, Coverage, and Review Gate: [Code Quality, Coverage, and Review Gate](#10.3)
+
+> [!NOTE]
+> **Current (2026-10-14, Wiki Keeper (Grok Bot), `bf5ded1`):** MSRV pins are **1.99.0** everywhere. `ci.yml` has three jobs: `wasm` (browser-WASM check), `audit` (`cargo-audit` 0.22.2 → `cargo audit`), and `validate` (OS matrix). `coverage.yml` (cargo-llvm-cov → Codecov + Codacy) uses the same pin. **There is no release/publish workflow and no production Docker image.** Docker release packaging was retired in `0ba9ee3` (#92), and the crates.io 0.6.0 publish has no matching tag. Only `.devcontainer/` remains, plus `.agents/setup` and `.agents/resume` for orbs, which read `rust-toolchain.toml`.
 
 ## CI Pipeline and Toolchain Pinning
 
@@ -69,7 +72,7 @@ Sources: [.github/workflows/ci.yml:52-112](), [rust-toolchain.toml:1-5]()
 
 The project provides container configurations to support reproducible development and container-based workflows. The setup aligns closely with the MSRV pins to ensure compilation consistency across host environments.
 
-For details on container usage, the `.devcontainer` setup, and automated image publishing, see [Docker and Dev Container](#10.2).
+For the `.devcontainer` setup, see [Docker and Dev Container](10.2-Docker-and-Dev-Container). Automated image publishing no longer exists.
 
 ## Code Quality and Monitoring
 

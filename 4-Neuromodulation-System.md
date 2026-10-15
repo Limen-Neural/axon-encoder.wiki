@@ -7,7 +7,7 @@
 
 The following files were used as context for generating this wiki page:
 
-- [src/modulators.rs](src/modulators.rs)
+- [src/modulators.rs](https://github.com/Limen-Neural/axon-encoder/blob/main/src/modulators.rs)
 
 </details>
 

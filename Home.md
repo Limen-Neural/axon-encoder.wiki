@@ -1,59 +1,66 @@
 # axon-encoder
 
+![Banner](images/banner.jpg)
+
 [![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/axon-encoder?branch=main)
 
-![Wiki hero](assets/hero-16x9.jpg)
-
-*Generated with Grok Build: Grok 4.5 · xAI Imagine (`/imagine`)*
-
-**Flexible sensory encoding for spiking neural networks — continuous data → spike events.**
-
-
-
+**Sensory encoding for spiking neural networks. Continuous signals go in, `SpikeEvent`s come out. Rate, delta, derivative, latency, phase, population, temporal, predictive, Poisson, and embedding-rate encoders, plus optional gain modulation, a buffered `StreamingEncoder`, and seeded-RNG replay.**
 
 | | |
 |--|--|
-| **Version** | **0.4.0** (first crates.io release, experimental pre-1.0) |
-| **Tip (main)** | [`0ba9ee3`](https://github.com/Limen-Neural/axon-encoder/commit/0ba9ee3) |
-| **Tag** | [v0.4.0](https://github.com/Limen-Neural/axon-encoder/releases/tag/v0.4.0) |
+| **Version** | **0.6.0** (`Cargo.toml`; on crates.io since 2026-10-08 7:12 PM CT) |
+| **Tip (main)** | [`bf5ded1`](https://github.com/Limen-Neural/axon-encoder/commit/bf5ded1) (2026-10-08) |
+| **Latest git tag** | [v0.5.0](https://github.com/Limen-Neural/axon-encoder/releases/tag/v0.5.0) @ `2ad5250`. **There is no `v0.6.0` tag or GitHub release yet.** |
+| **MSRV / Edition** | **Rust 1.99.0** / 2024 |
+| **Features** | `default = []`, `serde`, `ndarray`, `wasm-js` |
+| **License** | MIT OR Apache-2.0 |
 | **crates.io** | https://crates.io/crates/axon-encoder |
 | **docs.rs** | https://docs.rs/axon-encoder |
-| **Edition / MSRV** | 2024 / **Rust 1.98.1** |
-| **License** | MIT OR Apache-2.0 |
-| **Image** | `ghcr.io/limen-neural/axon-encoder:0.4.0` |
+| **Repo** | https://github.com/Limen-Neural/axon-encoder |
 
-> Mirrored from **Devin DeepWiki** (generated 2026-09-19, commit `0ba9ee36`, branch `main`) by **Devin (Cognition)** against `main` @ `0ba9ee3`.
-> Source: [Devin wiki](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/axon-encoder?branch=main)
+> [!IMPORTANT]
+> **Wiki refreshed to main @ `bf5ded1` (0.6.0).** The previous wiki described 0.4.0 @ `0ba9ee3`. The code always wins over DeepWiki and Notion.
+> - **0.5.0** (tag `v0.5.0`, 2026-09-19) and **0.6.0** (crates.io 2026-10-08) both shipped since the last refresh. MSRV moved **1.98.1 → 1.99.0**.
+> - **`StreamingEncoder`** (new `axon_encoder::streaming` module). It borrows any `&mut E: Encoder + ?Sized`, buffers each call in a bounded queue, and delivers `SpikeBatch`es to a `BatchSink` under `FlushPolicy::{Manual, OnCapacity, OnCapacityOrAge}`. It also adds a new `StreamingError::{Backpressure, SequenceExhausted}`. See [2.6](2.6-StreamingEncoder-Bounded-Buffering-and-Flush-Policies).
+> - **Seeded RNG replay.** New methods: `RateEncoder::encode_with_rng`, `PopulationEncoder::{encode_with_rng, encode_step_with_rng}`, and `PoissonEncoder::{encode_with_rng, encode_step_with_rng, encode_rate_hz_with_rng, encode_rate_hz_step_with_rng}`. Each takes `R: rand::Rng + ?Sized`. The unseeded methods still use thread-local RNG. See [7](7-RNG-Subsystem).
+> - **`PopulationEncoder` behavior change.** Every input channel now gets its own population: spike channel = `j * num_neurons + i`. The preferred-value grid now covers both endpoints: `i / (num_neurons - 1)`. It **panics** if `input.len() * num_neurons > 65,536`. See [3.2](3.2-PopulationEncoder).
+> - **`RateEncoder::encode_step` width policy.** A narrower non-empty slice clears the omitted channels' backlog and phase. An empty slice keeps all backlog. See [3.1](3.1-RateEncoder).
+> - **CI** gained a `cargo audit` job (cargo-audit 0.22.2, PR #93). The `wasm` check job (`--features serde,wasm-js` on `wasm32-unknown-unknown`) and the opt-in `wasm-js` feature (PR #91) were already there at `0ba9ee3`. All toolchain pins are now 1.99.0.
+> - **New tests and examples.** Tests: in-tree decode inverse oracles (`tests/reference_decoders/`) and cross-release serde JSON goldens (`tests/serde_compat/`, `tests/fixtures/serde/{v0.3,v0.4,v0.5,head}`). Examples: `streaming_encoder`, `streaming_sensor`, `neuromodulated_encoding`, and `export_spike_viz` (spike-viz staging exporter). There are now 15 examples.
+> - **Benchmarks** now also cover the Phase, Derivative, and EmbeddingRate encoders, plus `RateEncoder::encode_into`. There are new `docs/ENCODER_GUIDE.md` and `docs/BENCHMARKS.md` guides.
+> - **Packaging.** `Cargo.toml` `exclude` now also drops `/.agents/` (orb scripts). The Docker *release* image was retired at `0ba9ee3`. Only the VS Code `.devcontainer/` is left. See [10.2](10.2-Docker-and-Dev-Container).
 
 ## Start here
 
 | Section | What's inside |
 |---------|---------------|
-| [1. Overview](1-Overview) | The library is designed to be unopinionated regarding the specific SNN simulator or hardware backend used, foc… |
-| [2. Core Traits and Data Types](2-Core-Traits-and-Data-Types) | This page provides an overview of the foundational abstractions in axon-encoder. These traits, output types, t… |
-| [3. Encoder Implementations](3-Encoder-Implementations) | This page provides an overview of the concrete encoder implementations available in axon-encoder. These encode… |
-| [4. Neuromodulation System](4-Neuromodulation-System) | The Neuromodulation System in axon-encoder provides a biologically-inspired framework for dynamically adjustin… |
-| [5. ndarray Integration](5-ndarray-Integration) | The axon-encoder crate provides optional integration with the ndarray ecosystem via the ndarray feature gate [… |
-| [6. Serialization and State Persistence](6-Serialization-and-State-Persistence) | The axon-encoder library provides comprehensive support for persisting encoder configurations and internal sta… |
-| [7. RNG Subsystem](7-RNG-Subsystem) | The axonencoder::rng module provides a centralized abstraction for random number generation used across stocha… |
-| [8. Examples](8-Examples) | This page provides a high-level guide to all 11 example programs located in the examples/ directory of axon-en… |
-| [9. Performance and Benchmarks](9-Performance-and-Benchmarks) | The axon-encoder library includes a comprehensive benchmarking suite designed to measure throughput and memory… |
-| [10. Infrastructure and CI](10-Infrastructure-and-CI) | The axon-encoder project employs a rigorous CI/CD infrastructure designed to ensure cross-platform compatibili… |
-| [11. Testing and Validation](11-Testing-and-Validation) | The axon-encoder integration test suite, housed within the tests/ directory, ensures functional correctness, z… |
-| [12. Glossary](12-Glossary) | This glossary defines the core concepts, traits, and domain-specific terminology used throughout the axon-enco… |
+| [1. Overview](1-Overview) | What the crate is, its modules, and its feature gates |
+| [2. Core Traits and Data Types](2-Core-Traits-and-Data-Types) | `Encoder`, `ModulatedEncoder`, `SpikeEvent`, errors, time model, `SpikeSink`, `StreamingEncoder` |
+| [3. Encoder Implementations](3-Encoder-Implementations) | Rate, Population, Delta, Phase, Latency, Derivative, Predictive, Temporal, Poisson, EmbeddingRate |
+| [4. Neuromodulation System](4-Neuromodulation-System) | `EncodingGains`, `NeuroModulators`, gain curves, sibling-crate rule |
+| [5. ndarray Integration](5-ndarray-Integration) | `NdarrayEncoderExt` (feature `ndarray`) |
+| [6. Serialization and State Persistence](6-Serialization-and-State-Persistence) | `serde` checkpoints, legacy migration, cross-release goldens |
+| [7. RNG Subsystem](7-RNG-Subsystem) | `rng` helpers, `*_with_rng` replay, WASM entropy |
+| [8. Examples](8-Examples) | All 15 example programs |
+| [9. Performance and Benchmarks](9-Performance-and-Benchmarks) | Criterion throughput and allocation counters |
+| [10. Infrastructure and CI](10-Infrastructure-and-CI) | CI jobs, MSRV pins, devcontainer, quality gates |
+| [11. Testing and Validation](11-Testing-and-Validation) | Sink parity, time, checkpoints, streaming, decode oracles |
+| [12. Glossary](12-Glossary) | Terms |
 
 <details>
-<summary><b>Full index</b> — 43 pages</summary>
+<summary><b>Full index</b> (49 pages)</summary>
 
 - [1. Overview](1-Overview)
 - [1.1. Getting Started](1.1-Getting-Started)
 - [1.2. Architecture and Design Principles](1.2-Architecture-and-Design-Principles)
+- [1.3. Encoder Guide, Docs, and Release History](1.3-Encoder-Guide-Docs-and-Release-History) *(new)*
 - [2. Core Traits and Data Types](2-Core-Traits-and-Data-Types)
 - [2.1. Encoder and ModulatedEncoder Traits](2.1-Encoder-and-ModulatedEncoder-Traits)
 - [2.2. Output Types: SpikeEvent and EncodedOutput](2.2-Output-Types-SpikeEvent-and-EncodedOutput)
 - [2.3. Error Handling and Validation](2.3-Error-Handling-and-Validation)
 - [2.4. Spike Time Model: TickOffset, Timebase, TimeModel](2.4-Spike-Time-Model-TickOffset-Timebase-TimeModel)
 - [2.5. SpikeSink and Zero-Allocation Encoding](2.5-SpikeSink-and-Zero-Allocation-Encoding)
+- [2.6. StreamingEncoder: Bounded Buffering and Flush Policies](2.6-StreamingEncoder-Bounded-Buffering-and-Flush-Policies) *(new)*
 - [3. Encoder Implementations](3-Encoder-Implementations)
 - [3.1. RateEncoder](3.1-RateEncoder)
 - [3.2. PopulationEncoder](3.2-PopulationEncoder)
@@ -71,12 +78,14 @@
 - [6. Serialization and State Persistence](6-Serialization-and-State-Persistence)
 - [6.1. Serde Feature and Supported Types](6.1-Serde-Feature-and-Supported-Types)
 - [6.2. Legacy Migration and Custom Deserializers](6.2-Legacy-Migration-and-Custom-Deserializers)
+- [6.3. Wire-Format Compatibility: Fixtures and Golden Tests](6.3-Wire-Format-Compatibility-Fixtures-and-Golden-Tests) *(new)*
 - [7. RNG Subsystem](7-RNG-Subsystem)
 - [7.1. RNG API and Thread-Local Generator](7.1-RNG-API-and-Thread-Local-Generator)
 - [7.2. WASM Compatibility and Reproducible Experiments](7.2-WASM-Compatibility-and-Reproducible-Experiments)
 - [8. Examples](8-Examples)
 - [8.1. Encoder Examples Walkthrough](8.1-Encoder-Examples-Walkthrough)
 - [8.2. Advanced Examples: Timebase, Sinks, ndarray, and Sibling Gains](8.2-Advanced-Examples-Timebase-Sinks-ndarray-and-Sibling-Gains)
+- [8.3. Streaming, Modulation, and Visualization Examples](8.3-Streaming-Modulation-and-Visualization-Examples) *(new)*
 - [9. Performance and Benchmarks](9-Performance-and-Benchmarks)
 - [9.1. Throughput Benchmarks](9.1-Throughput-Benchmarks)
 - [9.2. Allocation Benchmarks](9.2-Allocation-Benchmarks)
@@ -87,12 +96,12 @@
 - [11. Testing and Validation](11-Testing-and-Validation)
 - [11.1. Behavioral and Sink Tests](11.1-Behavioral-and-Sink-Tests)
 - [11.2. Time Semantics, Public API, and Checkpoint Tests](11.2-Time-Semantics-Public-API-and-Checkpoint-Tests)
+- [11.3. Reference Decoders and Property Tests](11.3-Reference-Decoders-and-Property-Tests) *(new)*
 - [12. Glossary](12-Glossary)
 
 </details>
 
 ---
 
-*Last updated: 2026-09-18*
-*Updated by: Devin (Cognition)*
-*Package tip reference: `0ba9ee3` (main)*
+*Last updated: 2026-10-14 by Wiki Keeper (Grok Bot), written from code at `main` @ `bf5ded1`.*
+*Pages 1 to 12 started as a Devin DeepWiki mirror at `0ba9ee3`. The pages touched in this refresh were checked against the source. DeepWiki is used only as a cross-check.*

@@ -7,8 +7,8 @@
 
 The following files were used as context for generating this wiki page:
 
-- [src/encoders/mod.rs](src/encoders/mod.rs)
-- [src/encoders/property_support.rs](src/encoders/property_support.rs)
+- [src/encoders/mod.rs](https://github.com/Limen-Neural/axon-encoder/blob/main/src/encoders/mod.rs)
+- [src/encoders/property_support.rs](https://github.com/Limen-Neural/axon-encoder/blob/main/src/encoders/property_support.rs)
 
 </details>
 
@@ -72,7 +72,7 @@ The `RateEncoder` is the primary implementation for rate-coding, where the firin
 For details, see [RateEncoder](#3.1).
 
 ### PopulationEncoder
-`PopulationEncoder` distributes a single scalar value across a population of units, each with a specific "preferred value" defined by Gaussian tuning curves `[src/encoders/population.rs:3-8]()`. This is often used to represent coordinates or angles in a neural field.
+`PopulationEncoder` (0.6.0) gives **each input channel its own population** of units (spike channel `j * num_neurons + i`). The preferred grid covers both range endpoints, and the encoder panics if `input.len() * num_neurons > 65,536`. Each unit has a "preferred value" on a Gaussian tuning curve `[src/encoders/population.rs:3-8]()`. This is often used to represent coordinates or angles in a neural field.
 
 For details, see [PopulationEncoder](#3.2).
 
@@ -120,7 +120,7 @@ For details, see [PredictiveEncoder and TemporalEncoder](#3.5).
 ## Machine Learning Integration
 
 ### EmbeddingRateEncoder
-Located in `src/encoder.rs`, the `EmbeddingRateEncoder` is designed for integration with traditional machine learning embeddings. It normalizes input vectors and uses a membrane potential accumulation (`v_th`) mechanism with a soft-reset firing mechanism to convert embeddings into spikes `[src/encoder.rs:72-85]()`.
+Located in `src/encoder.rs`, the `EmbeddingRateEncoder` is designed for integration with traditional machine learning embeddings. It does **not** normalize its input (removed in 0.5; callers normalize beforehand) and uses a membrane potential accumulation (`v_th`) mechanism with a soft-reset firing mechanism to convert embeddings into spikes `[src/encoder.rs:72-85]()`.
 
 For details, see [EmbeddingRateEncoder](#3.7).
 

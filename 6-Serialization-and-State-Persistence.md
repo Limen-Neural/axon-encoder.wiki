@@ -7,8 +7,8 @@
 
 The following files were used as context for generating this wiki page:
 
-- [README.md](README.md)
-- [tests/serde_tests.rs](tests/serde_tests.rs)
+- [README.md](https://github.com/Limen-Neural/axon-encoder/blob/main/README.md)
+- [tests/serde_tests.rs](https://github.com/Limen-Neural/axon-encoder/blob/main/tests/serde_tests.rs)
 
 </details>
 
@@ -24,7 +24,7 @@ To enable serialization, add the following to `Cargo.toml`:
 
 ```toml
 [dependencies]
-axon-encoder = { version = "0.4", features = ["serde"] }
+axon-encoder = { version = "0.6", features = ["serde"] }
 ```
 
 ### Supported Types

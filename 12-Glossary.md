@@ -7,11 +7,11 @@
 
 The following files were used as context for generating this wiki page:
 
-- [README.md](README.md)
-- [src/lib.rs](src/lib.rs)
-- [src/modulators.rs](src/modulators.rs)
-- [src/time.rs](src/time.rs)
-- [tests/time_types.rs](tests/time_types.rs)
+- [README.md](https://github.com/Limen-Neural/axon-encoder/blob/main/README.md)
+- [src/lib.rs](https://github.com/Limen-Neural/axon-encoder/blob/main/src/lib.rs)
+- [src/modulators.rs](https://github.com/Limen-Neural/axon-encoder/blob/main/src/modulators.rs)
+- [src/time.rs](https://github.com/Limen-Neural/axon-encoder/blob/main/src/time.rs)
+- [tests/time_types.rs](https://github.com/Limen-Neural/axon-encoder/blob/main/tests/time_types.rs)
 
 </details>
 
@@ -105,7 +105,7 @@ Sources: [src/lib.rs:170-174](), [src/modulators.rs:68-143](), [src/time.rs:43-6
 | :--- | :--- | :--- |
 | **Rate Encoding** | Maps input intensity to a frequency of spikes. Uses a phase accumulator for deterministic streaming. | [src/encoders/rate.rs:1-50]() |
 | **Delta Encoding** | Fires a spike only when the difference between current and last value exceeds a `threshold`. | [src/encoders/delta.rs:1-50]() |
-| **Population Encoding** | Distributes a single value across multiple neurons using Gaussian tuning curves. | [src/encoders/population.rs:1-50]() |
+| **Population Encoding** | Encodes **each input channel** across its own population of Gaussian-tuned neurons. Spike channel `j * num_neurons + i`, and the preferred grid covers both endpoints (0.6.0). | [src/encoders/population.rs:1-50]() |
 | **Latency Encoding** | Maps input strength to time-to-first-spike; stronger inputs result in smaller timestamps. | [src/encoders/latency.rs:1-50]() |
 | **Phase Encoding** | Positions spikes within a repeating oscillation cycle (`cycle_steps`). | [src/encoders/phase.rs:1-50]() |
 | **Predictive Encoding** | Anomaly detector using EWMA to fire spikes when prediction error exceeds a threshold. | [src/encoders/predictive.rs:1-50]() |
@@ -115,6 +115,18 @@ Sources: [src/lib.rs:170-174](), [src/modulators.rs:68-143](), [src/time.rs:43-6
 Sources: [src/encoders/rate.rs:1-50](), [src/encoders/delta.rs:1-50](), [src/encoders/population.rs:1-50](), [src/encoders/latency.rs:1-50](), [src/encoders/phase.rs:1-50](), [src/encoders/predictive.rs:1-50](), [src/encoders/temporal.rs:1-50](), [src/poisson.rs:1-50]()
 
 ---
+
+## Streaming and Replay Terms (0.6.0)
+
+| Term | Definition | Code Pointer |
+| :--- | :--- | :--- |
+| **StreamingEncoder** | Bounded buffer around a borrowed `&mut E: Encoder + ?Sized`. It delivers per-call batches under a `FlushPolicy`, and it is not itself an `Encoder`. | `src/streaming.rs` |
+| **SpikeBatch** | Borrowed view of one accepted call: `sequence()`, `origin()` (absolute start tick), and `spikes()` (call-relative offsets). | `src/streaming.rs` |
+| **BatchSink** | `deliver(SpikeBatch)` target. Any `FnMut(SpikeBatch<'_>)` qualifies. | `src/streaming.rs` |
+| **FlushPolicy** | `Manual`, `OnCapacity`, or `OnCapacityOrAge { max_age_ticks }`. Age is counted in encoder ticks, never wall-clock time. | `src/streaming.rs` |
+| **Backpressure** | `StreamingError::Backpressure`: a held `Manual` batch blocks new calls until `flush_into`. | `src/error.rs` |
+| **`*_with_rng`** | Seeded twins of the stochastic encode methods (Rate batch, Population, Poisson). They are reproducible within one crate/RNG version. | `src/encoders/rate.rs`, `src/encoders/population.rs`, `src/poisson.rs` |
+| **Reference decoder / oracle** | Test-only inverse of an encoder used to pin decode properties. The crate has no public decoder API. | `tests/reference_decoders/` |
 
 ## Neuromodulation Terms
 
