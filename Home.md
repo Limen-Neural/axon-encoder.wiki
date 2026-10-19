@@ -9,7 +9,7 @@
 | | |
 |--|--|
 | **Version** | **0.6.0** (`Cargo.toml`; on crates.io since 2026-10-08 7:12 PM CT) |
-| **Tip (main)** | [`bf5ded1`](https://github.com/Limen-Neural/axon-encoder/commit/bf5ded1) (2026-10-08) |
+| **Tip (main)** | [`d28e33f`](https://github.com/Limen-Neural/axon-encoder/commit/d28e33f634b5c4456f99653acb559364cd4e128a) (2026-10-19, #113 time-type serde; unreleased) |
 | **Latest git tag** | [v0.5.0](https://github.com/Limen-Neural/axon-encoder/releases/tag/v0.5.0) @ `2ad5250`. **There is no `v0.6.0` tag or GitHub release yet.** |
 | **MSRV / Edition** | **Rust 1.99.0** / 2024 |
 | **Features** | `default = []`, `serde`, `ndarray`, `wasm-js` |
@@ -103,5 +103,5 @@
 
 ---
 
-*Last updated: 2026-10-14 by Wiki Keeper (Grok Bot), written from code at `main` @ `bf5ded1`.*
+*Last updated: 2026-10-19 by Wiki Keeper (Grok Bot), written from code at `main` @ `d28e33f` (pages 2.4, 6.1, 6.3, 11.2 refreshed for #113; other pages from `bf5ded1`).*
 *Pages 1 to 12 started as a Devin DeepWiki mirror at `0ba9ee3`. The pages touched in this refresh were checked against the source. DeepWiki is used only as a cross-check.*
