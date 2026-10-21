@@ -1,6 +1,6 @@
 ## axon-encoder wiki
 
-**0.6.0** · main `bf5ded1` · MSRV 1.99.0
+**0.6.0** · main `be77ea8` · MSRV 1.99.0
 
 - [Home](Home)
 
@@ -23,6 +23,7 @@
 - [3.5. PredictiveEncoder and TemporalEncoder](3.5-PredictiveEncoder-and-TemporalEncoder)
 - [3.6. PoissonEncoder and Stochastic Spike Generation](3.6-PoissonEncoder-and-Stochastic-Spike-Generation)
 - [3.7. EmbeddingRateEncoder](3.7-EmbeddingRateEncoder)
+- [3.8. BaselineHoldTernaryEncoder](3.8-BaselineHoldTernaryEncoder) (unreleased)
 - [4. Neuromodulation System](4-Neuromodulation-System)
 - [4.1. NeuroModulators and GainCurves](4.1-NeuroModulators-and-GainCurves)
 - [4.2. Sibling-Crate Architecture and Adapter Pattern](4.2-Sibling-Crate-Architecture-and-Adapter-Pattern)

@@ -18,6 +18,9 @@ This page provides an overview of the concrete encoder implementations available
 
 The library categorizes encoders by their underlying mathematical paradigm—ranging from simple rate-based magnitude mapping to complex predictive anomaly detection.
 
+> [!NOTE]
+> Since #112 (`be77ea8`, unreleased) there is also [`BaselineHoldTernaryEncoder`](3.8-BaselineHoldTernaryEncoder): signed `{-1, 0, +1}` events with a per-channel baseline that moves only on threshold crossings.
+
 ## Encoding Paradigms
 
 The following diagram bridges the "Natural Language Space" of signal processing to the "Code Entity Space" of the `axon-encoder` implementation.
@@ -38,6 +41,7 @@ graph TD
         A1["RateEncoder"]
         B1["DeltaEncoder"]
         B2["DerivativeEncoder"]
+        B3["BaselineHoldTernaryEncoder"]
         C1["PopulationEncoder"]
         D1["PhaseEncoder"]
         D2["LatencyEncoder"]
@@ -49,6 +53,7 @@ graph TD
     A --- A1
     B --- B1
     B --- B2
+    B --- B3
     C --- C1
     D --- D1
     D --- D2

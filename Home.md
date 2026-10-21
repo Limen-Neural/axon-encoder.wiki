@@ -4,12 +4,12 @@
 
 [![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/Limen-Neural/axon-encoder?branch=main)
 
-**Sensory encoding for spiking neural networks. Continuous signals go in, `SpikeEvent`s come out. Rate, delta, derivative, latency, phase, population, temporal, predictive, Poisson, and embedding-rate encoders, plus optional gain modulation, a buffered `StreamingEncoder`, and seeded-RNG replay.**
+**Sensory encoding for spiking neural networks. Continuous signals go in, `SpikeEvent`s come out. Rate, delta, derivative, latency, phase, population, temporal, predictive, Poisson, embedding-rate, and (unreleased) baseline-hold ternary encoders, plus optional gain modulation, a buffered `StreamingEncoder`, and seeded-RNG replay.**
 
 | | |
 |--|--|
 | **Version** | **0.6.0** (`Cargo.toml`; on crates.io since 2026-10-08 7:12 PM CT) |
-| **Tip (main)** | [`d28e33f`](https://github.com/Limen-Neural/axon-encoder/commit/d28e33f634b5c4456f99653acb559364cd4e128a) (2026-10-19, #113 time-type serde; unreleased) |
+| **Tip (main)** | [`be77ea8`](https://github.com/Limen-Neural/axon-encoder/commit/be77ea8a052af8a676907a92dfeec4fc481fa5d5) (2026-10-21, #112 `BaselineHoldTernaryEncoder`; unreleased) |
 | **Latest git tag** | [v0.5.0](https://github.com/Limen-Neural/axon-encoder/releases/tag/v0.5.0) @ `2ad5250`. **There is no `v0.6.0` tag or GitHub release yet.** |
 | **MSRV / Edition** | **Rust 1.99.0** / 2024 |
 | **Features** | `default = []`, `serde`, `ndarray`, `wasm-js` |
@@ -30,13 +30,16 @@
 > - **Benchmarks** now also cover the Phase, Derivative, and EmbeddingRate encoders, plus `RateEncoder::encode_into`. There are new `docs/ENCODER_GUIDE.md` and `docs/BENCHMARKS.md` guides.
 > - **Packaging.** `Cargo.toml` `exclude` now also drops `/.agents/` (orb scripts). The Docker *release* image was retired at `0ba9ee3`. Only the VS Code `.devcontainer/` is left. See [10.2](10.2-Docker-and-Dev-Container).
 
+> [!NOTE]
+> **2026-10-21, main @ `be77ea8` (unreleased):** new [`BaselineHoldTernaryEncoder`](3.8-BaselineHoldTernaryEncoder) (#112), a per-channel baseline-hold `{-1, 0, +1}` encoder ported from Corinth's `TelemetryEncoder` ([corinth-canal#158](https://github.com/rmems/corinth-canal/issues/158)). `CLAUDE.md` was added and is excluded from the published crate (#114, `0bc09c3`).
+
 ## Start here
 
 | Section | What's inside |
 |---------|---------------|
 | [1. Overview](1-Overview) | What the crate is, its modules, and its feature gates |
 | [2. Core Traits and Data Types](2-Core-Traits-and-Data-Types) | `Encoder`, `ModulatedEncoder`, `SpikeEvent`, errors, time model, `SpikeSink`, `StreamingEncoder` |
-| [3. Encoder Implementations](3-Encoder-Implementations) | Rate, Population, Delta, Phase, Latency, Derivative, Predictive, Temporal, Poisson, EmbeddingRate |
+| [3. Encoder Implementations](3-Encoder-Implementations) | Rate, Population, Delta, Phase, Latency, Derivative, Predictive, Temporal, Poisson, EmbeddingRate, BaselineHoldTernary (unreleased) |
 | [4. Neuromodulation System](4-Neuromodulation-System) | `EncodingGains`, `NeuroModulators`, gain curves, sibling-crate rule |
 | [5. ndarray Integration](5-ndarray-Integration) | `NdarrayEncoderExt` (feature `ndarray`) |
 | [6. Serialization and State Persistence](6-Serialization-and-State-Persistence) | `serde` checkpoints, legacy migration, cross-release goldens |
