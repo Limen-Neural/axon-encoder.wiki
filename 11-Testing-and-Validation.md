@@ -27,7 +27,7 @@ For granular details on specific test modules, consult the child pages:
 
 ### Test inventory at `bf5ded1` (0.6.0)
 
-*Updated 2026-10-14 by Wiki Keeper (Grok Bot).*
+*Updated 2026-10-14 by Wiki Keeper (Grok Bot); `decode_consistency` row added 2026-10-25 for #119.*
 
 | Test target | Feature gate | Focus |
 |---|---|---|
@@ -36,7 +36,8 @@ For granular details on specific test modules, consult the child pages:
 | `tests/time_types.rs`, `tests/time_semantics.rs` | — | Tick/time contracts. Since 0.6.0 also checks that `encode_step` calls export absolute ticks through `TimeCursor`. |
 | `tests/public_api.rs` | — | API guards. *New:* `seeded_public_apis_replay_all_stochastic_encoders` and `prelude_exports_the_streaming_types`. |
 | `tests/streaming_encoder_tests.rs` *(new)* | — | `StreamingEncoder` policies, backpressure, reset, panic safety ([2.6](2.6-StreamingEncoder-Bounded-Buffering-and-Flush-Policies)) |
-| `tests/reference_decoders/` *(new)* | — | Latency, phase, rate, and population inverse oracles ([11.3](11.3-Reference-Decoders-and-Property-Tests)) |
+| `tests/reference_decoders/` *(new)* | — | Latency, phase, rate, and population inverse oracles; formulas shared via `tests/common/oracles.rs` since #119 ([11.3](11.3-Reference-Decoders-and-Property-Tests)) |
+| `tests/decode_consistency.rs` | — | Decoder contract: probe-grid round-trips, polarity, emission versus time order, overlapping Phase windows (#119, `410c942`; [11.3](11.3-Reference-Decoders-and-Property-Tests)) |
 | `tests/serde_compat/` *(new)* | `serde` | Cross-release JSON goldens v0.3/v0.4/v0.5/head ([6.3](6.3-Wire-Format-Compatibility-Fixtures-and-Golden-Tests)) |
 | `tests/serde_tests.rs`, `tests/checkpoint_continuation.rs` | `serde` | Round-trips and deterministic resume |
 | `src/**` unit tests (incl. `src/streaming/tests.rs`, `property_tests` in rate/population) | some need `ndarray`/`serde` | Per-module behavior |

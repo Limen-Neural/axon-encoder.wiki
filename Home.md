@@ -106,5 +106,5 @@
 
 ---
 
-*Last updated: 2026-10-19 by Wiki Keeper (Grok Bot), written from code at `main` @ `d28e33f` (pages 2.4, 6.1, 6.3, 11.2 refreshed for #113; other pages from `bf5ded1`).*
+*Last updated: 2026-10-25 by Wiki Keeper (Grok Bot), written from code at `main` @ `410c942` (pages 1.3, 11, 11.3 refreshed for #119; earlier refreshes noted on each page).*
 *Pages 1 to 12 started as a Devin DeepWiki mirror at `0ba9ee3`. The pages touched in this refresh were checked against the source. DeepWiki is used only as a cross-check.*
