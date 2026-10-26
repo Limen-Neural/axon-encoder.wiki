@@ -33,6 +33,9 @@
 > [!NOTE]
 > **2026-10-21, main @ `be77ea8` (unreleased):** new [`BaselineHoldTernaryEncoder`](3.8-BaselineHoldTernaryEncoder) (#112), a per-channel baseline-hold `{-1, 0, +1}` encoder ported from Corinth's `TelemetryEncoder` ([corinth-canal#158](https://github.com/rmems/corinth-canal/issues/158)). `CLAUDE.md` was added and is excluded from the published crate (#114, `0bc09c3`).
 
+> [!NOTE]
+> **2026-10-26, main @ [`e1e8ae8`](https://github.com/Limen-Neural/axon-encoder/commit/e1e8ae8) (unreleased):** `RateEncoder` now derives one `f64` step from `dt_seconds` and uses it for the `Timebase`, the streaming increment, and the batch probability, so `RateEncoder::new` reports exactly 100,000,000 ns per tick instead of 100,000,001 ([#116](https://github.com/Limen-Neural/axon-encoder/pull/116)). The README and rustdoc now give separate decoders for batch (Bernoulli, invert with `-ln(1 - p̂)/Δt`) and streaming (integrate-and-fire, `count/elapsed`) ([#117](https://github.com/Limen-Neural/axon-encoder/pull/117)). See [3.1](3.1-RateEncoder#physical-dt-and-decoders-116-117).
+
 ## Start here
 
 | Section | What's inside |
@@ -106,5 +109,6 @@
 
 ---
 
-*Last updated: 2026-10-25 by Wiki Keeper (Grok Bot), written from code at `main` @ `410c942` (pages 1.3, 11, 11.3 refreshed for #119; earlier refreshes noted on each page).*
+*Written from code at `main` @ `e1e8ae8` (page 3.1 refreshed for #116 and #117; earlier refreshes noted on each page).*
+*Last updated: 2026-10-26 by Wiki Keeper (Grok Bot).*
 *Pages 1 to 12 started as a Devin DeepWiki mirror at `0ba9ee3`. The pages touched in this refresh were checked against the source. DeepWiki is used only as a cross-check.*
